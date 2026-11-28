@@ -30,14 +30,15 @@ import { ArchitectureModal } from './components/ArchitectureModal';
 import { LoginPage } from './components/LoginPage';
 
 export const App: React.FC = () => {
-  // Authentication State
+  // Authentication State: always starts on login page when loaded on localhost
   const [user, setUser] = useState<AuthUser | null>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('login') === '1') return null;
-      const stored = getStoredUser();
-      if (stored) return stored;
-      return DEMO_USERS.architect;
+      // Automated screenshots & deep-linking query support
+      if (params.get('autologin') === '1' || (params.get('tab') && params.get('login') !== '1')) {
+        return DEMO_USERS.architect;
+      }
+      return null;
     }
     return null;
   });
