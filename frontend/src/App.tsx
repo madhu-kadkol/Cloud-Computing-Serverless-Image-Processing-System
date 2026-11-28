@@ -214,7 +214,7 @@ export const App: React.FC = () => {
               {/* VisionOS Section Header */}
               <div className="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h1 className="text-lg font-bold tracking-tight text-[#171717] dark:text-white flex items-center space-x-2">
+                  <h1 className="text-lg font-semibold font-display tracking-tight text-[#171717] dark:text-white flex items-center space-x-2">
                     <span>Serverless Processing Dashboard</span>
                   </h1>
                   <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-1">
@@ -250,7 +250,7 @@ export const App: React.FC = () => {
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="glass-panel p-5 rounded-2xl flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-bold tracking-tight text-[#171717] dark:text-white">
+                  <h2 className="text-lg font-semibold font-display tracking-tight text-[#171717] dark:text-white">
                     Optimized Media Repository
                   </h2>
                   <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-0.5">
@@ -290,7 +290,7 @@ export const App: React.FC = () => {
           {currentTab === 'analytics' && (
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="glass-panel p-5 rounded-2xl">
-                <h2 className="text-lg font-bold tracking-tight text-[#171717] dark:text-white">
+                <h2 className="text-lg font-semibold font-display tracking-tight text-[#171717] dark:text-white">
                   Telemetry & Compression Analytics
                 </h2>
                 <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-0.5">

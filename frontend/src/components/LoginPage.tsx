@@ -118,7 +118,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           
           {/* Header Title */}
           <div className="text-center space-y-1">
-            <h1 className="text-xl font-bold tracking-tight text-[#171717] dark:text-white">
+            <h1 className="text-xl font-bold font-display tracking-tight text-[#171717] dark:text-white">
               {mode === 'signin' ? 'Sign in to CloudOptix' : 'Create workspace account'}
             </h1>
             <p className="text-xs text-[#737373] dark:text-[#A1A1AA]">

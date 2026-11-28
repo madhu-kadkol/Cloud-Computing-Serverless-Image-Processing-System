@@ -91,7 +91,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center space-x-2">
                 <BarChart3 className="w-4 h-4 text-[#2563EB]" />
-                <h3 className="font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+                <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
                   Storage Allocation & Savings
                 </h3>
               </div>
@@ -134,19 +134,19 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
           <div className="mt-4 pt-4 border-t border-black/[0.05] dark:border-white/[0.06] grid grid-cols-3 gap-2 text-center text-xs">
             <div>
               <p className="text-[10px] text-[#737373] dark:text-[#A1A1AA] uppercase">Raw Ingest</p>
-              <p className="font-mono font-semibold text-xs text-[#171717] dark:text-white mt-0.5">
+              <p className="font-display font-semibold text-xs text-[#171717] dark:text-white mt-0.5">
                 {formatBytes(stats.totalOriginalBytes)}
               </p>
             </div>
             <div>
               <p className="text-[10px] text-[#737373] dark:text-[#A1A1AA] uppercase">Generated Tiers</p>
-              <p className="font-mono font-semibold text-xs text-[#2563EB] dark:text-blue-400 mt-0.5">
+              <p className="font-display font-semibold text-xs text-[#2563EB] dark:text-blue-400 mt-0.5">
                 {formatBytes(stats.totalOptimizedBytes)}
               </p>
             </div>
             <div>
               <p className="text-[10px] text-[#737373] dark:text-[#A1A1AA] uppercase">Net Compression</p>
-              <p className="font-mono font-semibold text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <p className="font-display font-semibold text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {formatBytes(stats.totalSavedBytes)}
               </p>
             </div>
@@ -158,7 +158,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
               <PieIcon className="w-4 h-4 text-indigo-500" />
-              <h3 className="font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+              <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
                 Original Format Distribution
               </h3>
             </div>
@@ -193,10 +193,10 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
               )}
               {pieData.length > 0 && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-xl font-bold font-mono text-[#171717] dark:text-white">
+                  <span className="text-2xl font-bold font-display text-[#171717] dark:text-white tracking-tight">
                     {totalFormatCount}
                   </span>
-                  <span className="text-[9px] text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+                  <span className="text-[9px] text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider font-sans">
                     Total Files
                   </span>
                 </div>
@@ -225,7 +225,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
         <div className="px-5 sm:px-6 py-4 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <Activity className="w-4 h-4 text-emerald-500" />
-            <h3 className="font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+            <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
               Recent Ingestion Stream
             </h3>
           </div>

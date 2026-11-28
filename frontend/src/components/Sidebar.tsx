@@ -93,7 +93,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             {!isCollapsed && (
               <div className="flex flex-col min-w-0">
-                <span className="font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
+                <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
                   CloudOptix
                 </span>
                 <span className="text-[10px] text-[#737373] dark:text-[#A1A1AA] tracking-wider uppercase font-mono">

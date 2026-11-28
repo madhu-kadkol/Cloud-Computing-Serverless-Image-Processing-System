@@ -93,11 +93,11 @@ export const TopNav: React.FC<TopNavProps> = ({
 
           {/* Breadcrumb Navigation */}
           <div className="flex items-center space-x-2 text-xs">
-            <span className="font-medium text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white transition-colors cursor-default hidden sm:inline">
+            <span className="font-display font-semibold text-xs text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white transition-colors cursor-default hidden sm:inline">
               CloudOptix
             </span>
             <span className="text-[#A1A1AA] dark:text-[#52525B] hidden sm:inline">/</span>
-            <span className="font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
+            <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
               {section}
             </span>
           </div>

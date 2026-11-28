@@ -222,7 +222,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
           </div>
 
           <div>
-            <h3 className="font-semibold text-sm sm:text-base text-[#171717] dark:text-white">
+            <h3 className="font-display font-semibold text-sm sm:text-base text-[#171717] dark:text-white">
               Drag and drop master images here
             </h3>
             <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-1">

@@ -68,7 +68,7 @@ export const ImageDetailModal: React.FC<ImageDetailModalProps> = ({
               <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
               <span>{badge.label}</span>
             </span>
-            <h3 className="font-semibold text-sm text-[#171717] dark:text-white truncate">
+            <h3 className="font-display font-semibold text-sm text-[#171717] dark:text-white truncate">
               {image.filename}
             </h3>
           </div>

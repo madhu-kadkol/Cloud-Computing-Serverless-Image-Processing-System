@@ -51,7 +51,7 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
         <div className="flex items-center justify-between pb-3 border-b border-black/[0.05] dark:border-white/[0.06]">
           <div className="flex items-center space-x-2">
             <Sliders className="w-4 h-4 text-[#2563EB]" />
-            <h3 className="font-semibold text-sm text-[#171717] dark:text-white">
+            <h3 className="font-display font-semibold text-sm text-[#171717] dark:text-white">
               Cloud Runtime Configuration
             </h3>
           </div>

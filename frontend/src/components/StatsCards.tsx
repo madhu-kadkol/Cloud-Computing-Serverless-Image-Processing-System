@@ -36,7 +36,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
         </div>
 
         <div className="flex items-baseline space-x-2">
-          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
+          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-display">
             {stats.totalImages}
           </span>
           <span className="text-xs text-[#737373] dark:text-[#A1A1AA]">
@@ -64,7 +64,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
         </div>
 
         <div className="flex items-baseline space-x-2">
-          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
+          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-display">
             {stats.completed}
           </span>
           <span className="text-xs text-[#737373] dark:text-[#A1A1AA]">
@@ -92,7 +92,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
         </div>
 
         <div className="flex items-baseline space-x-2">
-          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
+          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-display">
             {formatBytes(stats.totalOriginalBytes)}
           </span>
           <span className="text-xs text-[#737373] dark:text-[#A1A1AA]">
@@ -120,10 +120,10 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
         </div>
 
         <div className="flex items-baseline space-x-2">
-          <span className="text-3xl font-semibold tracking-tight text-emerald-600 dark:text-emerald-400 font-mono">
+          <span className="text-3xl font-semibold tracking-tight text-emerald-600 dark:text-emerald-400 font-display">
             {formatBytes(stats.totalSavedBytes)}
           </span>
-          <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium font-mono">
+          <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium font-display">
             -{stats.overallSavingsPercent}%
           </span>
         </div>

@@ -98,7 +98,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
               <Cpu className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-sm text-[#171717] dark:text-white">
+              <h3 className="font-display font-semibold text-sm text-[#171717] dark:text-white">
                 Serverless Architecture & Event Flow
               </h3>
               <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">

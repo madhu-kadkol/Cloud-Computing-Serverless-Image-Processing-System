@@ -8,6 +8,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        display: [
+          'Sora',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
         sans: [
           'Inter',
           '-apple-system',
