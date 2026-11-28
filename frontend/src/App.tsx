@@ -1,17 +1,33 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Header } from './components/Header';
+import {
+  UploadCloud,
+  RefreshCw,
+  Sparkles,
+  BarChart2,
+  LayoutDashboard,
+  Images,
+} from 'lucide-react';
+import {
+  ImageItem,
+  DashboardStats,
+  AwsConfig,
+  ViewTab,
+  AuthUser,
+} from './types';
+import { fetchImages, deleteImage, getAwsConfig } from './services/api';
+import { getStoredUser, saveStoredUser, DEMO_USERS } from './services/auth';
+
+import { AnimatedBackground } from './components/AnimatedBackground';
+import { Sidebar } from './components/Sidebar';
+import { TopNav } from './components/TopNav';
 import { StatsCards } from './components/StatsCards';
 import { ChartsSection } from './components/ChartsSection';
-import { ImageGallery } from './components/ImageGallery';
 import { ImageUploader } from './components/ImageUploader';
+import { ImageGallery } from './components/ImageGallery';
 import { ImageDetailModal } from './components/ImageDetailModal';
 import { AwsConfigModal } from './components/AwsConfigModal';
 import { ArchitectureModal } from './components/ArchitectureModal';
 import { LoginPage } from './components/LoginPage';
-import { AuthUser, AwsConfig, DashboardStats, ImageItem, ViewTab } from './types';
-import { deleteImage, fetchImages, getAwsConfig } from './services/api';
-import { getStoredUser, saveStoredUser, DEMO_USERS } from './services/auth';
-import { UploadCloud, RefreshCw } from 'lucide-react';
 
 export const App: React.FC = () => {
   // Authentication State
@@ -27,6 +43,10 @@ export const App: React.FC = () => {
   });
 
   const [currentTab, setCurrentTab] = useState<ViewTab>('dashboard');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       return (
@@ -72,7 +92,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get('tab') as ViewTab | null;
-    if (tabParam && ['dashboard', 'gallery', 'upload'].includes(tabParam)) {
+    if (tabParam && ['dashboard', 'gallery', 'upload', 'analytics'].includes(tabParam)) {
       setCurrentTab(tabParam);
     }
     if (params.get('architecture') === '1') {
@@ -134,116 +154,168 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#09090B] text-[#171717] dark:text-[#EDEDED] transition-colors duration-150">
+    <div className="min-h-screen relative flex bg-[#F8FAFC] dark:bg-[#0B0C10] text-[#171717] dark:text-[#EDEDED] transition-colors duration-150 overflow-x-hidden">
       
-      {/* Top Navigation */}
-      <Header
+      {/* Ambient background with frosted blur refraction */}
+      <AnimatedBackground />
+
+      {/* Slim & Elegant Frosted Sidebar */}
+      <Sidebar
         currentTab={currentTab}
-        onTabChange={setCurrentTab}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        awsConfig={awsConfig}
-        onOpenAwsConfig={() => setIsAwsConfigOpen(true)}
+        onTabChange={(tab) => {
+          setCurrentTab(tab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onOpenArchitecture={() => setIsArchitectureOpen(true)}
-        user={user}
-        onLogout={handleLogout}
+        onOpenSettings={() => setIsAwsConfigOpen(true)}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        isMobileOpen={isMobileSidebarOpen}
+        onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        awsConfig={awsConfig}
       />
 
-      {/* Main Workspace Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        
-        {/* TAB 1: DASHBOARD */}
-        {currentTab === 'dashboard' && (
-          <div className="space-y-6">
-            {/* Clean Section Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[#E5E7EB] dark:border-[#27272A]">
-              <div>
-                <h1 className="text-base font-semibold text-[#171717] dark:text-white tracking-tight">
-                  Image Processing Overview
-                </h1>
-                <p className="text-xs text-[#737373]">
-                  Event-driven pipeline transforming raw S3 uploads into multi-resolution WebP tiers via AWS Lambda.
-                </p>
+      {/* Main Content Workspace Column */}
+      <div
+        className={`flex-1 flex flex-col min-h-screen transition-all duration-300 relative z-10 ${
+          isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'
+        }`}
+      >
+        {/* Floating Frosted Top Navigation */}
+        <div className="px-4 sm:px-6 pt-3">
+          <TopNav
+            currentTab={currentTab}
+            onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
+            isDark={isDark}
+            onToggleTheme={() => setIsDark((prev) => !prev)}
+            awsConfig={awsConfig}
+            onOpenAwsConfig={() => setIsAwsConfigOpen(true)}
+            onOpenArchitecture={() => setIsArchitectureOpen(true)}
+            user={user}
+            onLogout={handleLogout}
+            onSwitchUser={(newUser) => {
+              setUser(newUser);
+              saveStoredUser(newUser);
+            }}
+            onRefresh={loadData}
+            isLoading={isLoading}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+          />
+        </div>
+
+        {/* Content Body Area */}
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-12 space-y-6">
+          
+          {/* TAB 1: DASHBOARD */}
+          {currentTab === 'dashboard' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              
+              {/* VisionOS Section Header */}
+              <div className="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h1 className="text-lg font-bold tracking-tight text-[#171717] dark:text-white flex items-center space-x-2">
+                    <span>Serverless Processing Dashboard</span>
+                  </h1>
+                  <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-1">
+                    Event-driven cloud pipeline orchestrating Amazon S3, AWS Lambda (Python 3.12 / Pillow), and DynamoDB.
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-2.5">
+                  <button
+                    onClick={() => setCurrentTab('upload')}
+                    className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-all duration-150 hover:shadow-glass-hover"
+                  >
+                    <UploadCloud className="w-4 h-4" />
+                    <span>Upload Images</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={loadData}
-                  disabled={isLoading}
-                  className="p-1.5 rounded-md border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] text-[#737373] hover:text-[#171717] dark:hover:text-white transition-colors"
-                  title="Refresh state"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
-                </button>
+              {/* Frosted Metric Cards */}
+              <StatsCards stats={stats} />
 
+              {/* Charts & Ingestion Stream */}
+              <ChartsSection
+                stats={stats}
+                recentImages={images}
+                onSelectImage={setSelectedImage}
+              />
+            </div>
+          )}
+
+          {/* TAB 2: GALLERY */}
+          {currentTab === 'gallery' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              <div className="glass-panel p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg font-bold tracking-tight text-[#171717] dark:text-white">
+                    Optimized Media Repository
+                  </h2>
+                  <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-0.5">
+                    Multi-resolution WebP tiers (150px, 500px, 1200px) and immutable original masters.
+                  </p>
+                </div>
                 <button
                   onClick={() => setCurrentTab('upload')}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-subtle transition-colors"
+                  className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-sm"
                 >
-                  <UploadCloud className="w-3.5 h-3.5" />
-                  <span>Upload images</span>
+                  <UploadCloud className="w-4 h-4" />
+                  <span>Upload New</span>
                 </button>
               </div>
+
+              <ImageGallery
+                images={images}
+                onSelectImage={setSelectedImage}
+                onDeleteImage={handleDeleteImage}
+                onRefresh={loadData}
+                searchFilter={searchQuery}
+              />
             </div>
+          )}
 
-            {/* Structured Metric Grid */}
-            <StatsCards stats={stats} />
+          {/* TAB 3: UPLOAD */}
+          {currentTab === 'upload' && (
+            <div className="py-2 animate-in fade-in duration-200">
+              <ImageUploader
+                onUploadSuccess={handleUploadSuccess}
+                onGoToGallery={() => setCurrentTab('gallery')}
+              />
+            </div>
+          )}
 
-            {/* Analytics & Ingestion Table */}
-            <ChartsSection
-              stats={stats}
-              recentImages={images}
-              onSelectImage={setSelectedImage}
-            />
-          </div>
-        )}
-
-        {/* TAB 2: GALLERY */}
-        {currentTab === 'gallery' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB] dark:border-[#27272A]">
-              <div>
-                <h2 className="text-base font-semibold text-[#171717] dark:text-white tracking-tight">
-                  Media Repository
+          {/* TAB 4: ANALYTICS */}
+          {currentTab === 'analytics' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              <div className="glass-panel p-5 rounded-2xl">
+                <h2 className="text-lg font-bold tracking-tight text-[#171717] dark:text-white">
+                  Telemetry & Compression Analytics
                 </h2>
-                <p className="text-xs text-[#737373]">
-                  Inspect and download multi-tier WebP variants (150px, 500px, 1200px) and original masters.
+                <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-0.5">
+                  Deep telemetry of compression ratios, throughput, and original vs optimized storage footprint.
                 </p>
               </div>
-              <button
-                onClick={() => setCurrentTab('upload')}
-                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors shadow-subtle"
-              >
-                <UploadCloud className="w-3.5 h-3.5" />
-                <span>Upload new</span>
-              </button>
+
+              <StatsCards stats={stats} />
+
+              <ChartsSection
+                stats={stats}
+                recentImages={images}
+                onSelectImage={setSelectedImage}
+              />
             </div>
+          )}
 
-            <ImageGallery
-              images={images}
-              onSelectImage={setSelectedImage}
-              onDeleteImage={handleDeleteImage}
-              onRefresh={loadData}
-            />
-          </div>
-        )}
+        </main>
 
-        {/* TAB 3: UPLOAD */}
-        {currentTab === 'upload' && (
-          <div className="py-2">
-            <ImageUploader
-              onUploadSuccess={handleUploadSuccess}
-              onGoToGallery={() => setCurrentTab('gallery')}
-            />
-          </div>
-        )}
+        {/* Translucent Footer */}
+        <footer className="border-t border-black/[0.05] dark:border-white/[0.06] py-4 text-center text-[11px] text-[#737373] dark:text-[#A1A1AA] mt-auto">
+          <span>CloudOptix Serverless Studio • Amazon S3, AWS Lambda (Python 3.12 / Pillow), Amazon DynamoDB</span>
+        </footer>
 
-      </main>
-
-      {/* Subtle Footer */}
-      <footer className="border-t border-[#E5E7EB] dark:border-[#27272A] py-3.5 text-center text-[11px] text-[#737373]">
-        <span>CloudOptix Serverless Image Processing • Amazon S3, AWS Lambda (Python 3.12 / Pillow), Amazon DynamoDB</span>
-      </footer>
+      </div>
 
       {/* Modals */}
       <ImageDetailModal

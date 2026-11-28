@@ -1,6 +1,15 @@
 import React from 'react';
 import { DashboardStats } from '../types';
 import { formatBytes } from '../utils/formatters';
+import {
+  Image as ImageIcon,
+  CheckCircle2,
+  HardDrive,
+  Sparkles,
+  TrendingDown,
+  TrendingUp,
+  AlertTriangle,
+} from 'lucide-react';
 
 interface StatsCardsProps {
   stats: DashboardStats;
@@ -13,102 +22,120 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
       : 100;
 
   return (
-    <div className="bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] rounded-lg shadow-subtle overflow-hidden">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB] dark:divide-[#27272A]">
-        
-        {/* Metric 1: Images processed */}
-        <div className="p-4 sm:p-5">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-medium text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
-              Images processed
-            </span>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
-              {successRate}% success
-            </span>
-          </div>
-          <div className="flex items-baseline space-x-2">
-            <span className="text-2xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
-              {stats.completed}
-            </span>
-            <span className="text-xs text-[#737373]">
-              of {stats.totalImages} total
-            </span>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      {/* Metric 1: Total Images */}
+      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+            Total Images
+          </span>
+          <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+            <ImageIcon className="w-4 h-4" />
           </div>
         </div>
 
-        {/* Metric 2: Storage used */}
-        <div className="p-4 sm:p-5">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-medium text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
-              Storage used
-            </span>
-            <span className="text-[11px] text-[#737373] font-mono">
-              s3://originals
-            </span>
-          </div>
-          <div className="flex items-baseline space-x-2">
-            <span className="text-2xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
-              {formatBytes(stats.totalOriginalBytes)}
-            </span>
-            <span className="text-xs text-[#737373]">
-              raw ingest
-            </span>
-          </div>
+        <div className="flex items-baseline space-x-2">
+          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
+            {stats.totalImages}
+          </span>
+          <span className="text-xs text-[#737373] dark:text-[#A1A1AA]">
+            registered
+          </span>
         </div>
 
-        {/* Metric 3: Bandwidth saved */}
-        <div className="p-4 sm:p-5">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-medium text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
-              Bandwidth saved
-            </span>
-            <span className="text-[11px] font-medium text-[#2563EB] bg-blue-500/10 px-1.5 py-0.5 rounded">
-              -{stats.overallSavingsPercent}% WebP
-            </span>
-          </div>
-          <div className="flex items-baseline space-x-2">
-            <span className="text-2xl font-semibold tracking-tight text-emerald-600 dark:text-emerald-400 font-mono">
-              {formatBytes(stats.totalSavedBytes)}
-            </span>
-            <span className="text-xs text-[#737373]">
-              net reduction
-            </span>
-          </div>
+        <div className="mt-3 pt-3 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-xs">
+          <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">Queue status</span>
+          <span className="font-mono text-[11px] font-medium text-blue-600 dark:text-blue-400">
+            {stats.pending} in queue
+          </span>
         </div>
-
-        {/* Metric 4: Processing failures */}
-        <div className="p-4 sm:p-5">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-medium text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
-              Processing failures
-            </span>
-            <span
-              className={`text-[11px] font-medium px-1.5 py-0.5 rounded ${
-                stats.failed > 0
-                  ? 'text-red-600 bg-red-500/10'
-                  : 'text-[#737373] bg-neutral-100 dark:bg-neutral-800'
-              }`}
-            >
-              {stats.failed === 0 ? 'Normal' : 'Requires review'}
-            </span>
-          </div>
-          <div className="flex items-baseline space-x-2">
-            <span
-              className={`text-2xl font-semibold tracking-tight font-mono ${
-                stats.failed > 0
-                  ? 'text-red-600 dark:text-red-400'
-                  : 'text-[#171717] dark:text-white'
-              }`}
-            >
-              {stats.failed}
-            </span>
-            <span className="text-xs text-[#737373]">
-              failed executions
-            </span>
-          </div>
-        </div>
-
       </div>
+
+      {/* Metric 2: Images Processed */}
+      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+            Images Processed
+          </span>
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <CheckCircle2 className="w-4 h-4" />
+          </div>
+        </div>
+
+        <div className="flex items-baseline space-x-2">
+          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
+            {stats.completed}
+          </span>
+          <span className="text-xs text-[#737373] dark:text-[#A1A1AA]">
+            successful
+          </span>
+        </div>
+
+        <div className="mt-3 pt-3 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-xs">
+          <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">Pipeline health</span>
+          <span className="font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+            {successRate}% rate
+          </span>
+        </div>
+      </div>
+
+      {/* Metric 3: Storage Used */}
+      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+            Storage Used
+          </span>
+          <div className="w-8 h-8 rounded-xl bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center">
+            <HardDrive className="w-4 h-4" />
+          </div>
+        </div>
+
+        <div className="flex items-baseline space-x-2">
+          <span className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white font-mono">
+            {formatBytes(stats.totalOriginalBytes)}
+          </span>
+          <span className="text-xs text-[#737373] dark:text-[#A1A1AA]">
+            s3://originals
+          </span>
+        </div>
+
+        <div className="mt-3 pt-3 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-xs">
+          <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">Optimized tiers</span>
+          <span className="font-mono text-[11px] text-[#737373] dark:text-[#A1A1AA]">
+            {formatBytes(stats.totalOptimizedBytes)}
+          </span>
+        </div>
+      </div>
+
+      {/* Metric 4: Space Saved */}
+      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+            Space Saved
+          </span>
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <Sparkles className="w-4 h-4" />
+          </div>
+        </div>
+
+        <div className="flex items-baseline space-x-2">
+          <span className="text-3xl font-semibold tracking-tight text-emerald-600 dark:text-emerald-400 font-mono">
+            {formatBytes(stats.totalSavedBytes)}
+          </span>
+          <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium font-mono">
+            -{stats.overallSavingsPercent}%
+          </span>
+        </div>
+
+        <div className="mt-3 pt-3 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-xs">
+          <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">Compression ratio</span>
+          <span className="font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+            WebP Lanczos
+          </span>
+        </div>
+      </div>
+
     </div>
   );
 };

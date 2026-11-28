@@ -7,6 +7,8 @@ import {
   Loader2,
   Trash2,
   ArrowRight,
+  FileImage,
+  Sparkles,
 } from 'lucide-react';
 import { UploadQueueItem, ImageItem } from '../types';
 import { formatBytes } from '../utils/formatters';
@@ -121,17 +123,10 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
     try {
       const result = await uploadImage(
         item.file,
-        (progress, step) => {
+        (progress) => {
           setQueue((prev) =>
             prev.map((q) =>
-              q.id === item.id
-                ? {
-                    ...q,
-                    progress,
-                    errorMessage: step,
-                    status: progress === 100 ? 'completed' : 'processing',
-                  }
-                : q
+              q.id === item.id ? { ...q, progress: Math.min(progress, 90) } : q
             )
           );
         },
@@ -141,32 +136,38 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       setQueue((prev) =>
         prev.map((q) =>
           q.id === item.id
-            ? {
-                ...q,
-                status: 'completed',
-                progress: 100,
-                imageId: result.id,
-                errorMessage: 'Completed',
-              }
+            ? { ...q, status: 'processing', progress: 95, imageId: result.id }
+            : q
+        )
+      );
+
+      await new Promise((resolve) => setTimeout(resolve, 600));
+
+      setQueue((prev) =>
+        prev.map((q) =>
+          q.id === item.id
+            ? { ...q, status: 'completed', progress: 100 }
             : q
         )
       );
 
       onUploadSuccess(result);
     } catch (err: any) {
-      if (err.name === 'AbortError') {
+      if (err.name === 'AbortError' || err.message?.includes('aborted')) {
         setQueue((prev) =>
           prev.map((q) =>
-            q.id === item.id
-              ? { ...q, status: 'cancelled', errorMessage: 'Upload cancelled' }
-              : q
+            q.id === item.id ? { ...q, status: 'cancelled' } : q
           )
         );
       } else {
         setQueue((prev) =>
           prev.map((q) =>
             q.id === item.id
-              ? { ...q, status: 'error', errorMessage: err.message || 'Upload failed' }
+              ? {
+                  ...q,
+                  status: 'error',
+                  errorMessage: err.message || 'Presigned upload failed.',
+                }
               : q
           )
         );
@@ -174,104 +175,110 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
     }
   };
 
-  const startUploadAll = async () => {
-    setIsProcessingQueue(true);
-    const pendingItems = queue.filter((i) => i.status === 'queued');
+  const handleStartAll = async () => {
+    const pendingItems = queue.filter(
+      (item) => item.status === 'queued' || item.status === 'error'
+    );
+    if (pendingItems.length === 0) return;
 
+    setIsProcessingQueue(true);
     for (const item of pendingItems) {
       await uploadSingleItem(item);
     }
     setIsProcessingQueue(false);
   };
 
-  const queuedCount = queue.filter((i) => i.status === 'queued').length;
   const completedCount = queue.filter((i) => i.status === 'completed').length;
+  const hasPending = queue.some((i) => i.status === 'queued' || i.status === 'error');
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6">
       
-      {/* Header */}
-      <div>
-        <h2 className="text-base font-semibold text-[#171717] dark:text-white">
-          Upload and Ingest
-        </h2>
-        <p className="text-xs text-[#737373] mt-0.5">
-          Stream raw images directly to S3 via presigned URLs for automated Lambda transformation.
-        </p>
-      </div>
-
-      {/* Clean Drag & Drop Area */}
+      {/* Frosted Dropzone Area */}
       <div
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`border border-dashed rounded-lg p-8 sm:p-10 text-center cursor-pointer transition-colors ${
+        className={`glass-panel rounded-2xl p-8 sm:p-12 text-center border-2 border-dashed transition-all duration-200 cursor-pointer relative overflow-hidden ${
           dragActive
-            ? 'border-[#2563EB] bg-blue-500/5'
-            : 'border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] hover:border-[#2563EB] dark:hover:border-[#2563EB]'
+            ? 'border-[#2563EB] bg-blue-500/[0.08] shadow-glass-hover scale-[1.01]'
+            : 'border-black/[0.12] dark:border-white/[0.12] hover:border-[#2563EB]/70 hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
         }`}
       >
         <input
           ref={fileInputRef}
           type="file"
           multiple
-          accept="image/jpeg,image/jpg,image/png,image/webp"
+          accept="image/jpeg,image/png,image/webp"
           onChange={handleFileChange}
           className="hidden"
         />
 
-        <div className="flex flex-col items-center justify-center space-y-2.5">
-          <div className="h-9 w-9 rounded-md bg-neutral-100 dark:bg-neutral-800 text-[#737373] dark:text-[#A1A1AA] flex items-center justify-center">
-            <UploadCloud className="w-5 h-5" />
+        <div className="flex flex-col items-center justify-center space-y-3.5 max-w-md mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#2563EB]/15 to-[#60A5FA]/20 dark:from-blue-600/20 dark:to-indigo-500/20 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shadow-subtle border border-[#2563EB]/20">
+            <UploadCloud className="w-7 h-7" />
           </div>
 
           <div>
-            <p className="text-xs font-medium text-[#171717] dark:text-white">
-              <span className="text-[#2563EB] hover:underline">Choose files</span> or drag and drop here
-            </p>
-            <p className="text-[11px] text-[#737373] mt-1">
-              JPEG, PNG, or WebP up to 25 MB each
+            <h3 className="font-semibold text-sm sm:text-base text-[#171717] dark:text-white">
+              Drag and drop master images here
+            </h3>
+            <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-1">
+              or <span className="text-[#2563EB] dark:text-blue-400 font-medium">browse files</span> from your local filesystem
             </p>
           </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-[11px] text-[#737373] dark:text-[#A1A1AA] font-mono">
+            <span className="px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06]">
+              JPEG
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06]">
+              PNG
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06]">
+              WebP
+            </span>
+            <span className="text-[10px] text-[#A1A1AA]">• Max 25 MB per asset</span>
+          </div>
         </div>
+
+        {/* Ambient subtle glow when drag active */}
+        {dragActive && (
+          <div className="absolute inset-0 bg-blue-500/10 pointer-events-none animate-pulse" />
+        )}
       </div>
 
+      {/* General Error Banner */}
       {generalError && (
-        <div className="p-3 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-400 text-xs flex items-center space-x-2">
+        <div className="glass-panel p-3.5 rounded-xl border border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400 flex items-center space-x-2 text-xs">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{generalError}</span>
         </div>
       )}
 
-      {/* Upload Queue Table */}
+      {/* Queue & Status Manager */}
       {queue.length > 0 && (
-        <div className="bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] rounded-lg shadow-subtle overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
-            <div>
-              <span className="font-medium text-xs text-[#171717] dark:text-white">
-                Staged items ({queue.length})
+        <div className="glass-panel rounded-2xl overflow-hidden shadow-panel">
+          
+          {/* Header */}
+          <div className="px-5 py-3.5 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">
+            <div className="flex items-center space-x-2.5">
+              <span className="font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+                Upload Queue
               </span>
-              <span className="text-[11px] text-[#737373] ml-2">
-                {completedCount} completed, {queuedCount} ready
+              <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#737373] dark:text-[#A1A1AA]">
+                {completedCount} / {queue.length} processed
               </span>
             </div>
 
             <div className="flex items-center space-x-2">
-              <button
-                onClick={clearQueue}
-                disabled={isProcessingQueue}
-                className="px-2.5 py-1 rounded text-xs text-[#737373] hover:text-[#171717] dark:hover:text-white transition-colors disabled:opacity-40"
-              >
-                Clear
-              </button>
-
-              {queuedCount > 0 && (
+              {hasPending && (
                 <button
-                  onClick={startUploadAll}
+                  onClick={handleStartAll}
                   disabled={isProcessingQueue}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors disabled:opacity-50"
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors flex items-center space-x-1.5 disabled:opacity-60"
                 >
                   {isProcessingQueue ? (
                     <>
@@ -279,101 +286,129 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                       <span>Processing...</span>
                     </>
                   ) : (
-                    <span>Upload {queuedCount} item{queuedCount > 1 ? 's' : ''}</span>
+                    <>
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Start Pipeline</span>
+                    </>
                   )}
                 </button>
               )}
+
+              {completedCount > 0 && (
+                <button
+                  onClick={onGoToGallery}
+                  className="px-3 py-1.5 rounded-xl text-xs font-medium text-[#2563EB] dark:text-blue-400 hover:bg-blue-500/10 transition-colors flex items-center space-x-1"
+                >
+                  <span>Open Gallery</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              <button
+                onClick={clearQueue}
+                className="p-1.5 rounded-xl text-[#737373] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                title="Clear queue"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
-          <div className="divide-y divide-[#E5E7EB] dark:divide-[#27272A]">
+          {/* Queue List */}
+          <div className="divide-y divide-black/[0.04] dark:divide-white/[0.04] max-h-80 overflow-y-auto">
             {queue.map((item) => (
-              <div key={item.id} className="p-3 flex items-center space-x-3 text-xs">
-                <div className="w-10 h-10 rounded border border-[#E5E7EB] dark:border-[#27272A] overflow-hidden bg-neutral-100 dark:bg-neutral-800 flex-shrink-0">
-                  <img
-                    src={item.previewUrl}
-                    alt={item.file.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between mb-1">
-                    <p className="font-medium text-[#171717] dark:text-white truncate text-xs">
-                      {item.file.name}
-                    </p>
-                    <span className="text-[11px] font-mono text-[#737373]">
-                      {formatBytes(item.file.size)}
-                    </span>
-                  </div>
-
-                  <div className="w-full h-1 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full transition-all duration-200 ${
-                        item.status === 'completed'
-                          ? 'bg-emerald-500'
-                          : item.status === 'error'
-                          ? 'bg-red-500'
-                          : 'bg-[#2563EB]'
-                      }`}
-                      style={{ width: `${item.progress}%` }}
+              <div
+                key={item.id}
+                className="p-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+              >
+                {/* Thumbnail Preview */}
+                <div className="flex items-center space-x-3 min-w-0 flex-1">
+                  <div className="w-10 h-10 rounded-xl overflow-hidden bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] flex-shrink-0">
+                    <img
+                      src={item.previewUrl}
+                      alt={item.file.name}
+                      className="w-full h-full object-cover"
                     />
                   </div>
 
-                  <div className="flex items-center justify-between mt-1 text-[11px]">
-                    <span
-                      className={`${
-                        item.status === 'error'
-                          ? 'text-red-600 dark:text-red-400'
-                          : item.status === 'completed'
-                          ? 'text-emerald-600 dark:text-emerald-400'
-                          : 'text-[#737373]'
-                      }`}
-                    >
-                      {item.errorMessage || (item.status === 'queued' ? 'Ready' : item.status)}
-                    </span>
-                    {item.status === 'uploading' && (
-                      <span className="font-mono text-[#2563EB]">{item.progress}%</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold text-xs text-[#171717] dark:text-white truncate">
+                      {item.file.name}
+                    </p>
+                    <div className="flex items-center space-x-2 text-[10px] text-[#737373] dark:text-[#A1A1AA] font-mono mt-0.5">
+                      <span>{formatBytes(item.file.size)}</span>
+                      <span>•</span>
+                      <span>{item.file.type || 'image'}</span>
+                      {item.errorMessage && (
+                        <span className="text-red-600 dark:text-red-400 font-sans">
+                          • {item.errorMessage}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Progress Bar */}
+                    {(item.status === 'uploading' || item.status === 'processing') && (
+                      <div className="w-full max-w-md h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] mt-2 overflow-hidden">
+                        <div
+                          className="h-full bg-[#2563EB] rounded-full transition-all duration-300"
+                          style={{ width: `${item.progress}%` }}
+                        />
+                      </div>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center pl-2">
-                  {item.status === 'completed' ? (
-                    <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  ) : item.status === 'error' ? (
-                    <AlertCircle className="w-4 h-4 text-red-500" />
-                  ) : item.status === 'uploading' ? (
+                {/* Right Status & Action */}
+                <div className="flex items-center space-x-3 flex-shrink-0">
+                  {item.status === 'queued' && (
                     <button
-                      onClick={() => removeItem(item.id)}
-                      className="p-1 rounded text-[#737373] hover:text-red-500"
+                      onClick={() => uploadSingleItem(item)}
+                      className="px-2.5 py-1 rounded-lg text-xs font-medium text-[#2563EB] dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 transition-colors"
                     >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => removeItem(item.id)}
-                      className="p-1 rounded text-[#737373] hover:text-[#171717] dark:hover:text-white"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      Process
                     </button>
                   )}
+
+                  {item.status === 'uploading' && (
+                    <div className="flex items-center space-x-1.5 text-xs text-[#2563EB] dark:text-blue-400">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span className="font-mono text-[11px]">{item.progress}% S3</span>
+                    </div>
+                  )}
+
+                  {item.status === 'processing' && (
+                    <div className="flex items-center space-x-1.5 text-xs text-amber-600 dark:text-amber-400">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span className="font-mono text-[11px]">Lambda Pillow</span>
+                    </div>
+                  )}
+
+                  {item.status === 'completed' && (
+                    <div className="flex items-center space-x-1 text-xs text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle className="w-4 h-4" />
+                      <span className="font-medium text-[11px]">WebP Ready</span>
+                    </div>
+                  )}
+
+                  {item.status === 'error' && (
+                    <div className="flex items-center space-x-1 text-xs text-red-600 dark:text-red-400">
+                      <AlertCircle className="w-4 h-4" />
+                      <span className="font-medium text-[11px]">Failed</span>
+                    </div>
+                  )}
+
+                  <button
+                    onClick={() => removeItem(item.id)}
+                    className="p-1 rounded-lg text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
                 </div>
+
               </div>
             ))}
           </div>
 
-          {completedCount > 0 && (
-            <div className="p-3 border-t border-[#E5E7EB] dark:border-[#27272A] bg-[#F8F9FA] dark:bg-[#161619] flex justify-end">
-              <button
-                onClick={onGoToGallery}
-                className="inline-flex items-center space-x-1 text-xs font-medium text-[#2563EB] hover:underline"
-              >
-                <span>View gallery</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
         </div>
       )}
 

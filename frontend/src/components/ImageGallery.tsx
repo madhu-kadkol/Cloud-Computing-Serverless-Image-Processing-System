@@ -5,6 +5,8 @@ import {
   Download,
   Trash2,
   Maximize2,
+  Layers,
+  Sparkles,
 } from 'lucide-react';
 import { ImageItem } from '../types';
 import { formatBytes, formatDate, getStatusBadge } from '../utils/formatters';
@@ -15,23 +17,27 @@ interface ImageGalleryProps {
   onSelectImage: (image: ImageItem) => void;
   onDeleteImage: (id: string) => void;
   onRefresh: () => void;
+  searchFilter?: string;
 }
 
 export const ImageGallery: React.FC<ImageGalleryProps> = ({
   images,
   onSelectImage,
   onDeleteImage,
+  searchFilter = '',
 }) => {
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [localSearch, setLocalSearch] = useState<string>('');
   const [sortBy, setSortBy] = useState<string>('newest');
+
+  const query = (localSearch || searchFilter).trim().toLowerCase();
 
   const filteredImages = images.filter((img) => {
     if (statusFilter !== 'ALL' && img.status !== statusFilter) return false;
     if (
-      searchQuery.trim() &&
-      !img.filename.toLowerCase().includes(searchQuery.toLowerCase()) &&
-      !img.id.toLowerCase().includes(searchQuery.toLowerCase())
+      query &&
+      !img.filename.toLowerCase().includes(query) &&
+      !img.id.toLowerCase().includes(query)
     ) {
       return false;
     }
@@ -55,10 +61,10 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
     <div className="space-y-4">
       
       {/* Control Bar: Filters, Search & Sort */}
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between pb-1">
+      <div className="glass-panel p-2.5 rounded-2xl flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         
-        {/* Status Filters */}
-        <div className="inline-flex p-0.5 rounded-md border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] text-xs">
+        {/* Status Segmented Control */}
+        <div className="inline-flex p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] text-xs">
           {(['ALL', 'COMPLETED', 'PROCESSING', 'FAILED'] as const).map((st) => {
             const count =
               st === 'ALL'
@@ -69,10 +75,10 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-2.5 py-1 rounded text-xs font-medium transition-colors flex items-center space-x-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 flex items-center space-x-1.5 ${
                   statusFilter === st
-                    ? 'bg-[#171717] dark:bg-white text-white dark:text-[#171717]'
-                    : 'text-[#737373] hover:text-[#171717] dark:hover:text-white'
+                    ? 'bg-white dark:bg-white/[0.1] text-[#171717] dark:text-white shadow-sm border border-black/[0.04] dark:border-white/[0.08]'
+                    : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
                 }`}
               >
                 <span>{st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}</span>
@@ -86,13 +92,13 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
         <div className="flex items-center space-x-2">
           {/* Search Box */}
           <div className="relative flex-1 sm:w-56">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#737373]" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA]" />
             <input
               type="text"
               placeholder="Filter by name or ID..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-2.5 py-1 rounded-md text-xs bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] text-[#171717] dark:text-white placeholder-[#A1A1AA] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+              value={localSearch}
+              onChange={(e) => setLocalSearch(e.target.value)}
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] text-[#171717] dark:text-white placeholder-[#A1A1AA] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
             />
           </div>
 
@@ -101,14 +107,14 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="appearance-none pl-2.5 pr-7 py-1 rounded-md text-xs bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] text-[#171717] dark:text-white focus:outline-none cursor-pointer font-medium"
+              className="appearance-none pl-3 pr-8 py-1.5 rounded-xl text-xs bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] text-[#171717] dark:text-white focus:outline-none cursor-pointer font-medium"
             >
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
               <option value="size">File size</option>
-              <option value="savings">Savings</option>
+              <option value="savings">Compression savings</option>
             </select>
-            <ArrowUpDown className="w-3 h-3 absolute right-2 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none" />
+            <ArrowUpDown className="w-3 h-3 absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none" />
           </div>
         </div>
 
@@ -119,120 +125,110 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {sortedImages.map((image) => {
             const badge = getStatusBadge(image.status);
-            const displayUrl =
-              image.versions?.medium?.url ||
+            const thumbUrl =
               image.versions?.thumbnail?.url ||
-              image.originalUrl ||
-              '';
-
-            const largeVariant = image.versions?.large;
+              image.versions?.medium?.url ||
+              image.originalUrl;
 
             return (
               <div
                 key={image.id}
                 onClick={() => onSelectImage(image)}
-                className="group bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] hover:border-[#2563EB] dark:hover:border-[#2563EB] rounded-lg transition-colors overflow-hidden flex flex-col cursor-pointer shadow-subtle"
+                className="group glass-panel rounded-2xl overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-glass-hover flex flex-col justify-between"
               >
-                {/* Image Frame */}
-                <div className="relative aspect-[16/10] bg-[#F8F9FA] dark:bg-[#18181B] overflow-hidden flex items-center justify-center">
-                  {displayUrl ? (
+                {/* Image Preview Container */}
+                <div className="relative aspect-[4/3] bg-black/[0.03] dark:bg-white/[0.03] overflow-hidden border-b border-black/[0.05] dark:border-white/[0.06]">
+                  {thumbUrl ? (
                     <img
-                      src={displayUrl}
+                      src={thumbUrl}
                       alt={image.filename}
-                      className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
                     />
                   ) : (
-                    <div className="text-[11px] text-[#737373]">
-                      Processing...
+                    <div className="w-full h-full flex flex-col items-center justify-center text-xs text-[#A1A1AA]">
+                      <Layers className="w-6 h-6 mb-1 text-[#A1A1AA]" />
+                      <span>Processing</span>
                     </div>
                   )}
 
-                  {/* Format Indicator Tag */}
-                  <div className="absolute top-2 left-2 flex items-center space-x-1">
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-black/70 text-white">
-                      {image.originalFormat || 'JPEG'}
-                    </span>
-                    {image.status === 'COMPLETED' && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#2563EB] text-white">
-                        WEBP
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Savings Tag */}
-                  {image.status === 'COMPLETED' && image.savingsPercent && (
-                    <div className="absolute top-2 right-2">
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-600 text-white">
-                        -{image.savingsPercent}%
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Quick Inspect Icon on Hover */}
-                  <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="p-1.5 rounded-md bg-white dark:bg-[#18181B] text-[#171717] dark:text-white shadow-sm">
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-
-                {/* Metadata Body */}
-                <div className="p-3 flex-1 flex flex-col justify-between text-xs">
-                  <div>
-                    <h4
-                      className="font-medium text-xs text-[#171717] dark:text-white truncate"
-                      title={image.filename}
-                    >
-                      {image.filename}
-                    </h4>
-
-                    <div className="flex items-center space-x-2 text-[11px] text-[#737373] mt-0.5 font-mono">
-                      <span>
-                        {image.originalWidth && image.originalHeight
-                          ? `${image.originalWidth}×${image.originalHeight}`
-                          : '—'}
-                      </span>
-                      <span>•</span>
-                      <span>{formatBytes(image.originalSize)}</span>
-                    </div>
-                  </div>
-
-                  {/* Bottom Strip */}
-                  <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-[#E5E7EB] dark:border-[#27272A]/70">
+                  {/* Status pill top-left */}
+                  <div className="absolute top-2.5 left-2.5">
                     <span
-                      className={`inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[10px] font-medium border ${badge.bg} ${badge.text} ${badge.border}`}
+                      className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-medium backdrop-blur-md shadow-sm border ${badge.bg} ${badge.text} ${badge.border}`}
                     >
-                      <span className={`w-1 h-1 rounded-full ${badge.dot}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
                       <span>{badge.label}</span>
                     </span>
+                  </div>
 
-                    <div className="flex items-center space-x-1">
-                      {image.status === 'COMPLETED' && largeVariant?.url && (
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            triggerDownload(largeVariant.url, `${image.filename}-large.webp`);
-                          }}
-                          title="Download Large WebP"
-                          className="p-1 rounded text-[#737373] hover:text-[#2563EB] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                        </button>
-                      )}
+                  {/* Savings percentage top-right */}
+                  {image.savingsPercent && Number(image.savingsPercent) > 0 && (
+                    <div className="absolute top-2.5 right-2.5">
+                      <span className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-medium bg-emerald-500/80 text-white backdrop-blur-md shadow-sm">
+                        <Sparkles className="w-2.5 h-2.5" />
+                        <span>-{image.savingsPercent}%</span>
+                      </span>
+                    </div>
+                  )}
 
+                  {/* Hover Overlay Action Bar */}
+                  <div className="absolute inset-0 bg-black/30 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectImage(image);
+                      }}
+                      className="p-2 rounded-xl bg-white/90 text-[#171717] hover:bg-white shadow-sm transition-all"
+                      title="Inspect variants"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </button>
+                    {image.versions?.large?.url && (
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          if (confirm(`Delete "${image.filename}" and its optimized versions?`)) {
-                            onDeleteImage(image.id);
-                          }
+                          triggerDownload(image.versions!.large!.url, `${image.filename}-large.webp`);
                         }}
-                        title="Delete Image"
-                        className="p-1 rounded text-[#737373] hover:text-red-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                        className="p-2 rounded-xl bg-white/90 text-[#171717] hover:bg-white shadow-sm transition-all"
+                        title="Download Large WebP"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Download className="w-3.5 h-3.5" />
                       </button>
-                    </div>
+                    )}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (confirm(`Delete ${image.filename}?`)) {
+                          onDeleteImage(image.id);
+                        }
+                      }}
+                      className="p-2 rounded-xl bg-white/90 text-red-600 hover:bg-white shadow-sm transition-all"
+                      title="Delete asset"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Metadata Footer */}
+                <div className="p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold text-xs text-[#171717] dark:text-white truncate max-w-[160px]">
+                      {image.filename}
+                    </p>
+                    <span className="text-[10px] font-mono text-[#737373] dark:text-[#A1A1AA]">
+                      {formatBytes(image.originalSize)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] text-[#737373] dark:text-[#A1A1AA] pt-1 border-t border-black/[0.04] dark:border-white/[0.04]">
+                    <span className="font-mono text-[10px]">
+                      {image.originalFormat || 'JPG'} → WebP
+                    </span>
+                    <span className="text-[10px]">
+                      {formatDate(image.createdAt)}
+                    </span>
                   </div>
                 </div>
 
@@ -241,15 +237,10 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
           })}
         </div>
       ) : (
-        <div className="border border-[#E5E7EB] dark:border-[#27272A] rounded-lg p-10 text-center bg-white dark:bg-[#121214]">
-          <p className="text-xs font-medium text-[#171717] dark:text-white">
-            No matching images found
-          </p>
-          <p className="text-[11px] text-[#737373] mt-1">
-            {searchQuery || statusFilter !== 'ALL'
-              ? 'Try modifying your search term or status filter.'
-              : 'Upload images to start processing.'}
-          </p>
+        <div className="glass-panel rounded-2xl p-12 text-center text-xs text-[#737373] dark:text-[#A1A1AA]">
+          <Layers className="w-8 h-8 mx-auto mb-2 opacity-40" />
+          <p className="font-medium text-[#171717] dark:text-white">No images match your criteria</p>
+          <p className="text-[11px] text-[#737373] mt-1">Try adjusting the status filter or clearing your search query.</p>
         </div>
       )}
 

@@ -1,0 +1,259 @@
+import React from 'react';
+import {
+  LayoutDashboard,
+  UploadCloud,
+  Images,
+  BarChart2,
+  Cpu,
+  Sliders,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  Sparkles,
+  ExternalLink,
+  ShieldCheck,
+} from 'lucide-react';
+import { AwsConfig, ViewTab } from '../types';
+
+interface SidebarProps {
+  currentTab: ViewTab;
+  onTabChange: (tab: ViewTab) => void;
+  onOpenArchitecture: () => void;
+  onOpenSettings: () => void;
+  isCollapsed: boolean;
+  onToggleCollapse: () => void;
+  isMobileOpen: boolean;
+  onCloseMobile: () => void;
+  awsConfig: AwsConfig;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({
+  currentTab,
+  onTabChange,
+  onOpenArchitecture,
+  onOpenSettings,
+  isCollapsed,
+  onToggleCollapse,
+  isMobileOpen,
+  onCloseMobile,
+  awsConfig,
+}) => {
+  const navItems = [
+    {
+      id: 'dashboard' as ViewTab,
+      label: 'Dashboard',
+      icon: LayoutDashboard,
+      badge: null,
+    },
+    {
+      id: 'upload' as ViewTab,
+      label: 'Image Upload',
+      icon: UploadCloud,
+      badge: 'Dropzone',
+    },
+    {
+      id: 'gallery' as ViewTab,
+      label: 'Image Gallery',
+      icon: Images,
+      badge: null,
+    },
+    {
+      id: 'analytics' as ViewTab,
+      label: 'Analytics',
+      icon: BarChart2,
+      badge: null,
+    },
+  ];
+
+  return (
+    <>
+      {/* Mobile Backdrop */}
+      {isMobileOpen && (
+        <div
+          onClick={onCloseMobile}
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden transition-opacity"
+        />
+      )}
+
+      {/* Sidebar Container */}
+      <aside
+        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col transition-all duration-300 ease-in-out ${
+          isCollapsed ? 'w-20' : 'w-64'
+        } ${
+          isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        } glass-panel border-r border-black/[0.06] dark:border-white/[0.08] bg-white/75 dark:bg-[#0E0F15]/80 backdrop-blur-2xl shadow-[4px_0_30px_rgba(0,0,0,0.03)]`}
+      >
+        {/* Brand & Logo Header */}
+        <div className="h-16 px-5 flex items-center justify-between border-b border-black/[0.05] dark:border-white/[0.06]">
+          <div className="flex items-center space-x-3 overflow-hidden">
+            <div className="relative flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm">
+              <div className="w-full h-full rounded-[11px] bg-white dark:bg-[#12131A] flex items-center justify-center">
+                <Layers className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" />
+              </div>
+            </div>
+            {!isCollapsed && (
+              <div className="flex flex-col min-w-0">
+                <span className="font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
+                  CloudOptix
+                </span>
+                <span className="text-[10px] text-[#737373] dark:text-[#A1A1AA] tracking-wider uppercase font-mono">
+                  Serverless Studio
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Collapse Toggle (Desktop only) */}
+          <button
+            onClick={onToggleCollapse}
+            className="hidden lg:flex p-1.5 rounded-lg text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* Navigation Sections */}
+        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+          {/* Main Views */}
+          <div className="space-y-1">
+            {!isCollapsed && (
+              <p className="px-3 text-[10px] font-semibold text-[#A1A1AA] dark:text-[#71717A] uppercase tracking-wider mb-2">
+                Core Views
+              </p>
+            )}
+
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentTab === item.id;
+
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    onTabChange(item.id);
+                    onCloseMobile();
+                  }}
+                  title={isCollapsed ? item.label : undefined}
+                  className={`group relative w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all duration-150 ${
+                    isActive
+                      ? 'bg-white dark:bg-white/[0.1] text-[#2563EB] dark:text-white shadow-sm border border-black/[0.04] dark:border-white/[0.08]'
+                      : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                  } ${isCollapsed ? 'justify-center px-0' : ''}`}
+                >
+                  <Icon
+                    className={`w-4 h-4 flex-shrink-0 transition-colors ${
+                      isActive
+                        ? 'text-[#2563EB] dark:text-blue-400'
+                        : 'text-[#737373] dark:text-[#A1A1AA] group-hover:text-[#171717] dark:group-hover:text-white'
+                    }`}
+                  />
+                  {!isCollapsed && (
+                    <span className="flex-1 text-left truncate">{item.label}</span>
+                  )}
+                  {!isCollapsed && item.badge && !isActive && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/15">
+                      {item.badge}
+                    </span>
+                  )}
+                  {isActive && (
+                    <div className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#2563EB] dark:bg-blue-400" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* System & Architecture */}
+          <div className="space-y-1">
+            {!isCollapsed && (
+              <p className="px-3 text-[10px] font-semibold text-[#A1A1AA] dark:text-[#71717A] uppercase tracking-wider mb-2">
+                Infrastructure
+              </p>
+            )}
+
+            {/* Architecture Node View */}
+            <button
+              onClick={() => {
+                onOpenArchitecture();
+                onCloseMobile();
+              }}
+              title={isCollapsed ? 'Architecture' : undefined}
+              className={`group w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors ${
+                isCollapsed ? 'justify-center px-0' : ''
+              }`}
+            >
+              <Cpu className="w-4 h-4 flex-shrink-0 text-indigo-500 group-hover:scale-110 transition-transform" />
+              {!isCollapsed && (
+                <div className="flex-1 flex items-center justify-between min-w-0">
+                  <span className="truncate">Architecture</span>
+                  <span className="text-[10px] font-mono text-[#A1A1AA] bg-black/[0.04] dark:bg-white/[0.06] px-1.5 py-0.5 rounded">
+                    Lambda
+                  </span>
+                </div>
+              )}
+            </button>
+
+            {/* Runtime Settings */}
+            <button
+              onClick={() => {
+                onOpenSettings();
+                onCloseMobile();
+              }}
+              title={isCollapsed ? 'Settings' : undefined}
+              className={`group w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors ${
+                isCollapsed ? 'justify-center px-0' : ''
+              }`}
+            >
+              <Sliders className="w-4 h-4 flex-shrink-0 text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white transition-colors" />
+              {!isCollapsed && <span className="flex-1 text-left truncate">Settings</span>}
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom Engine Badge / Pipeline Status */}
+        <div className="p-3 border-t border-black/[0.05] dark:border-white/[0.06]">
+          <div
+            onClick={onOpenSettings}
+            className={`p-3 rounded-xl cursor-pointer transition-all ${
+              awsConfig.mode === 'live'
+                ? 'bg-emerald-500/[0.08] hover:bg-emerald-500/[0.12] border border-emerald-500/20'
+                : 'bg-blue-500/[0.08] hover:bg-blue-500/[0.12] border border-blue-500/20'
+            }`}
+          >
+            {isCollapsed ? (
+              <div className="flex justify-center" title={`Engine: ${awsConfig.mode}`}>
+                <div
+                  className={`w-2.5 h-2.5 rounded-full ${
+                    awsConfig.mode === 'live' ? 'bg-emerald-500 animate-pulse' : 'bg-blue-500'
+                  }`}
+                />
+              </div>
+            ) : (
+              <div className="flex items-center space-x-2.5">
+                <div
+                  className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${
+                    awsConfig.mode === 'live' ? 'bg-emerald-500 animate-pulse' : 'bg-blue-500'
+                  }`}
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-[#171717] dark:text-white truncate">
+                      {awsConfig.mode === 'live' ? 'AWS Live Pipeline' : 'Client Simulator'}
+                    </span>
+                    <span className="text-[9px] font-mono text-[#737373] dark:text-[#A1A1AA]">
+                      {awsConfig.awsRegion || 'us-east-1'}
+                    </span>
+                  </div>
+                  <p className="text-[10px] text-[#737373] dark:text-[#A1A1AA] truncate mt-0.5">
+                    {awsConfig.mode === 'live' ? 'S3 + Lambda Active' : 'In-browser Event Engine'}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+};

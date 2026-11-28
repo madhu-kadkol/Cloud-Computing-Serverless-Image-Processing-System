@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Clean, restrained developer-tool background.
- * Provides a subtle geometric dot grid with an understated monochromatic ambient illumination.
- * Free of random bouncing tags, rainbow blobs, or distracting animations.
+ * Premium Apple visionOS / macOS inspired frosted ambient background.
+ * Provides subtle diffused light gradients and an interactive fine grid that
+ * softly refracts through frosted glass surfaces.
  */
 export const AnimatedBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -40,9 +40,9 @@ export const AnimatedBackground: React.FC = () => {
       ctx.clearRect(0, 0, width, height);
 
       const dark = isDarkMode();
-      const dotSpacing = 28;
-      const baseDotColor = dark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.05)';
-      const activeDotColor = dark ? 'rgba(59, 130, 246, 0.22)' : 'rgba(37, 99, 235, 0.18)';
+      const dotSpacing = 32;
+      const baseDotColor = dark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(20, 20, 30, 0.045)';
+      const activeDotColor = dark ? 'rgba(59, 130, 246, 0.22)' : 'rgba(37, 99, 235, 0.16)';
 
       for (let x = 0; x < width; x += dotSpacing) {
         for (let y = 0; y < height; y += dotSpacing) {
@@ -53,7 +53,7 @@ export const AnimatedBackground: React.FC = () => {
           if (dist < 180) {
             ctx.fillStyle = activeDotColor;
             ctx.beginPath();
-            ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+            ctx.arc(x, y, 1.25, 0, Math.PI * 2);
             ctx.fill();
           } else {
             ctx.fillStyle = baseDotColor;
@@ -77,10 +77,14 @@ export const AnimatedBackground: React.FC = () => {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
-      {/* Subtle, restrained top ambient vignette */}
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-500/5 dark:bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+    <div className="fixed inset-0 pointer-events-none select-none z-0 overflow-hidden">
+      {/* Soft ambient visionOS light gradients */}
+      <div className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-br from-blue-200/20 via-indigo-100/15 to-transparent dark:from-blue-600/10 dark:via-indigo-900/10 dark:to-transparent blur-[120px] pointer-events-none" />
+      <div className="absolute top-[25%] -right-[15%] w-[45vw] h-[45vw] rounded-full bg-gradient-to-bl from-sky-100/25 via-slate-200/15 to-transparent dark:from-cyan-900/10 dark:via-slate-900/10 dark:to-transparent blur-[130px] pointer-events-none" />
+      <div className="absolute -bottom-[20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tr from-slate-200/20 via-neutral-100/15 to-transparent dark:from-slate-950/20 dark:via-neutral-900/10 dark:to-transparent blur-[140px] pointer-events-none" />
+
+      {/* Grid Canvas */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-90" />
     </div>
   );
 };

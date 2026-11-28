@@ -59,7 +59,7 @@ export interface UploadQueueItem {
   cancelController?: AbortController;
 }
 
-export type ViewTab = 'dashboard' | 'gallery' | 'upload';
+export type ViewTab = 'dashboard' | 'gallery' | 'upload' | 'analytics';
 
 export interface AwsConfig {
   mode: 'simulator' | 'live';
