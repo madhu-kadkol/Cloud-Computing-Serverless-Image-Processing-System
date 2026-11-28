@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Layers,
   Lock,
   Mail,
-  User,
+  UserRound,
   ArrowRight,
   Eye,
   EyeOff,
-  AlertCircle,
-  Loader2,
+  CircleAlert,
+  RefreshCw,
   Sun,
   Moon,
   Sparkles,
-  Shield,
+  ShieldCheck,
 } from 'lucide-react';
 import { AnimatedBackground } from './AnimatedBackground';
 import { AuthUser } from '../types';
@@ -129,7 +130,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           {/* Error Banner */}
           {error && (
             <div className="p-3 rounded-xl border border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400 flex items-center space-x-2 text-xs">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+              <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />
               <span>{error}</span>
             </div>
           )}
@@ -142,7 +143,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]" />
+                  <UserRound className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]" strokeWidth={1.75} />
                   <input
                     type="text"
                     required
@@ -196,23 +197,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               </div>
             </div>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={isLoading}
               className="w-full py-2.5 rounded-xl font-medium text-xs bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-60"
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
                   <span>Authenticating...</span>
                 </>
               ) : (
                 <>
                   <span>{mode === 'signin' ? 'Sign In to Workspace' : 'Create Account'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </>
               )}
-            </button>
+            </motion.button>
           </form>
 
           {/* Quick Demo Role Presets */}
@@ -221,41 +224,47 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               Or quick launch with role preset
             </p>
             <div className="grid grid-cols-3 gap-2">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={() => handleSelectPreset('architect')}
                 className="p-2 rounded-xl glass-subtle text-left hover:border-[#2563EB]/40 transition-colors"
               >
                 <div className="flex items-center space-x-1 text-[11px] font-semibold text-[#171717] dark:text-white truncate">
-                  <Shield className="w-3 h-3 text-blue-500" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-blue-500" strokeWidth={1.75} />
                   <span>Architect</span>
                 </div>
                 <p className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate">Lead Admin</p>
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={() => handleSelectPreset('devops')}
                 className="p-2 rounded-xl glass-subtle text-left hover:border-emerald-500/40 transition-colors"
               >
                 <div className="flex items-center space-x-1 text-[11px] font-semibold text-[#171717] dark:text-white truncate">
-                  <Sparkles className="w-3 h-3 text-emerald-500" />
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-500" strokeWidth={1.75} />
                   <span>DevOps</span>
                 </div>
                 <p className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate">Infra Eng</p>
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={() => handleSelectPreset('guest')}
                 className="p-2 rounded-xl glass-subtle text-left hover:border-purple-500/40 transition-colors"
               >
                 <div className="flex items-center space-x-1 text-[11px] font-semibold text-[#171717] dark:text-white truncate">
-                  <User className="w-3 h-3 text-purple-500" />
+                  <UserRound className="w-3.5 h-3.5 text-purple-500" strokeWidth={1.75} />
                   <span>Guest</span>
                 </div>
                 <p className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate">Read-Only</p>
-              </button>
+              </motion.button>
             </div>
           </div>
 

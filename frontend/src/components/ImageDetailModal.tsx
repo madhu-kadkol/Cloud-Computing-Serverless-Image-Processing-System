@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   X,
   Download,
@@ -7,7 +8,7 @@ import {
   Sparkles,
   Maximize2,
   FileCheck,
-  CheckCircle2,
+  CircleCheck,
 } from 'lucide-react';
 import { ImageItem } from '../types';
 import { formatBytes, formatDate, getStatusBadge } from '../utils/formatters';
@@ -73,12 +74,14 @@ export const ImageDetailModal: React.FC<ImageDetailModalProps> = ({
             </h3>
           </div>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.92 }}
             onClick={onClose}
             className="p-1.5 rounded-xl text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
           >
-            <X className="w-4 h-4" />
-          </button>
+            <X className="w-4 h-4" strokeWidth={1.75} />
+          </motion.button>
         </div>
 
         {/* Modal Body */}
@@ -143,16 +146,19 @@ export const ImageDetailModal: React.FC<ImageDetailModalProps> = ({
               <span className="text-xs text-[#737373] dark:text-[#A1A1AA]">
                 Format: <span className="font-mono font-semibold text-[#171717] dark:text-white">{activeVersion === 'original' ? image.originalFormat || 'JPG' : 'WebP'}</span>
               </span>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ y: 2, scale: 0.96 }}
+                transition={{ duration: 0.15 }}
                 onClick={() => {
                   const target = getDownloadUrlAndName(activeVersion);
                   if (target.url) triggerDownload(target.url, target.name);
                 }}
                 className="flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>Download {activeVersion}</span>
-              </button>
+              </motion.button>
             </div>
           </div>
 
@@ -271,7 +277,9 @@ export const ImageDetailModal: React.FC<ImageDetailModalProps> = ({
 
             {/* Delete Asset */}
             <div className="pt-3 border-t border-black/[0.05] dark:border-white/[0.06]">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   if (confirm(`Permanently remove ${image.filename} and all generated WebP tiers?`)) {
                     onDelete(image.id);
@@ -280,9 +288,9 @@ export const ImageDetailModal: React.FC<ImageDetailModalProps> = ({
                 }}
                 className="w-full py-2 rounded-xl text-xs font-medium text-red-600 hover:bg-red-500/10 transition-colors flex items-center justify-center space-x-1.5"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>Delete Asset & All Tiers</span>
-              </button>
+              </motion.button>
             </div>
 
           </div>

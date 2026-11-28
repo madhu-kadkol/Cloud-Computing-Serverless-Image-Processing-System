@@ -1,12 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  UploadCloud,
-  RefreshCw,
-  Sparkles,
-  BarChart2,
-  LayoutDashboard,
-  Images,
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { CloudUpload } from 'lucide-react';
 import {
   ImageItem,
   DashboardStats,
@@ -224,13 +218,15 @@ export const App: React.FC = () => {
                 </div>
 
                 <div className="flex items-center space-x-2.5">
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => setCurrentTab('upload')}
                     className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-all duration-150 hover:shadow-glass-hover"
                   >
-                    <UploadCloud className="w-4 h-4" />
+                    <CloudUpload className="w-4 h-4" strokeWidth={1.75} />
                     <span>Upload Images</span>
-                  </button>
+                  </motion.button>
                 </div>
               </div>
 
@@ -258,13 +254,15 @@ export const App: React.FC = () => {
                     Multi-resolution WebP tiers (150px, 500px, 1200px) and immutable original masters.
                   </p>
                 </div>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => setCurrentTab('upload')}
                   className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-sm"
                 >
-                  <UploadCloud className="w-4 h-4" />
+                  <CloudUpload className="w-4 h-4" strokeWidth={1.75} />
                   <span>Upload New</span>
-                </button>
+                </motion.button>
               </div>
 
               <ImageGallery

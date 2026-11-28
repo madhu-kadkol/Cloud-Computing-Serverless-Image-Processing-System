@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import { DashboardStats, ImageItem } from '../types';
 import { formatBytes, getStatusBadge } from '../utils/formatters';
-import { ArrowUpRight, BarChart3, PieChart as PieIcon, Activity } from 'lucide-react';
+import { ArrowUpRight, Database, Images as ImagesIcon, RefreshCw } from 'lucide-react';
 
 interface ChartsSectionProps {
   stats: DashboardStats;
@@ -90,7 +90,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center space-x-2">
-                <BarChart3 className="w-4 h-4 text-[#2563EB]" />
+                <Database className="w-4 h-4 text-[#2563EB]" strokeWidth={1.75} />
                 <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
                   Storage Allocation & Savings
                 </h3>
@@ -157,7 +157,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
         <div className="lg:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <PieIcon className="w-4 h-4 text-indigo-500" />
+              <ImagesIcon className="w-4 h-4 text-indigo-500" strokeWidth={1.75} />
               <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
                 Original Format Distribution
               </h3>
@@ -224,7 +224,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
       <div className="glass-panel rounded-2xl overflow-hidden">
         <div className="px-5 sm:px-6 py-4 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Activity className="w-4 h-4 text-emerald-500" />
+            <RefreshCw className="w-4 h-4 text-emerald-500" strokeWidth={1.75} />
             <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
               Recent Ingestion Stream
             </h3>

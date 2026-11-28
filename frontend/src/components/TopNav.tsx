@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
   Menu,
   Search,
@@ -6,12 +7,13 @@ import {
   Moon,
   ChevronDown,
   LogOut,
-  Shield,
   RefreshCw,
-  Cpu,
-  Sliders,
+  Workflow,
+  Settings2,
   Check,
-  User,
+  UserRound,
+  Bell,
+  ShieldCheck,
 } from 'lucide-react';
 import { AuthUser, AwsConfig, ViewTab } from '../types';
 import { DEMO_USERS } from '../services/auth';
@@ -83,13 +85,14 @@ export const TopNav: React.FC<TopNavProps> = ({
         
         {/* Left: Mobile Toggle & Breadcrumbs */}
         <div className="flex items-center space-x-3 min-w-0">
-          <button
+          <motion.button
+            whileTap={{ scale: 0.94 }}
             onClick={onOpenMobileMenu}
             className="lg:hidden p-2 rounded-xl text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
             aria-label="Open navigation menu"
           >
-            <Menu className="w-5 h-5" />
-          </button>
+            <Menu className="w-5 h-5" strokeWidth={1.75} />
+          </motion.button>
 
           {/* Breadcrumb Navigation */}
           <div className="flex items-center space-x-2 text-xs">
@@ -103,10 +106,13 @@ export const TopNav: React.FC<TopNavProps> = ({
           </div>
         </div>
 
-        {/* Center: Search Box */}
+        {/* Center: Search Box with Focus Micro-Interaction */}
         <div className="flex-1 max-w-md hidden md:block">
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA]" />
+          <div className="group relative">
+            <Search
+              className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA] group-focus-within:text-[#2563EB] dark:group-focus-within:text-blue-400 transition-colors duration-200"
+              strokeWidth={1.75}
+            />
             <input
               type="text"
               placeholder="Search images, keys, formats... (⌘K)"
@@ -121,39 +127,62 @@ export const TopNav: React.FC<TopNavProps> = ({
         </div>
 
         {/* Right: Actions, Theme Toggle, Profile */}
-        <div className="flex items-center space-x-2.5 sm:space-x-3">
+        <div className="flex items-center space-x-2 sm:space-x-2.5">
           
-          {/* Refresh Pipeline Button */}
-          <button
+          {/* Notifications Indicator */}
+          <motion.div
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
+            className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors relative cursor-pointer"
+            title="Pipeline Event Stream: Online"
+          >
+            <Bell className="w-4 h-4" strokeWidth={1.75} />
+            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          </motion.div>
+
+          {/* Refresh Pipeline Button with Controlled Rotation */}
+          <motion.button
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
             onClick={onRefresh}
             disabled={isLoading}
-            className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+            className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors disabled:opacity-50"
             title="Refresh pipeline telemetry"
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-[#2563EB]' : ''}`} />
-          </button>
+            <RefreshCw
+              className={`w-4 h-4 ${isLoading ? 'animate-spin text-[#2563EB]' : ''}`}
+              strokeWidth={1.75}
+            />
+          </motion.button>
 
           {/* Theme Toggle */}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
             onClick={onToggleTheme}
             className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
           >
-            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
-          </button>
+            {isDark ? (
+              <Sun className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
+            ) : (
+              <Moon className="w-4 h-4 text-slate-700" strokeWidth={1.75} />
+            )}
+          </motion.button>
 
           {/* Divider */}
           <div className="h-5 w-px bg-black/[0.08] dark:bg-white/[0.08]" />
 
           {/* User Profile Dropdown */}
           <div className="relative" ref={userMenuRef}>
-            <button
+            <motion.button
+              whileTap={{ scale: 0.97 }}
               onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
               className="flex items-center space-x-2 p-1 pl-1.5 pr-2 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-all border border-transparent hover:border-black/[0.04] dark:hover:border-white/[0.06]"
             >
               <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm">
                 <div className="w-full h-full rounded-[7px] bg-white dark:bg-[#15161F] flex items-center justify-center font-bold text-xs text-[#2563EB] dark:text-[#60A5FA]">
-                  {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
+                  {user?.name ? user.name.charAt(0).toUpperCase() : <UserRound className="w-3.5 h-3.5" strokeWidth={1.75} />}
                 </div>
               </div>
               <div className="text-left hidden sm:block">
@@ -164,8 +193,8 @@ export const TopNav: React.FC<TopNavProps> = ({
                   {user?.role || 'Engineer'}
                 </p>
               </div>
-              <ChevronDown className="w-3.5 h-3.5 text-[#737373] dark:text-[#A1A1AA]" />
-            </button>
+              <ChevronDown className="w-3.5 h-3.5 text-[#737373] dark:text-[#A1A1AA]" strokeWidth={1.75} />
+            </motion.button>
 
             {/* Frosted Dropdown Menu */}
             {isUserMenuOpen && (
@@ -174,7 +203,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                   <p className="font-semibold text-[#171717] dark:text-white">{user?.name}</p>
                   <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA] truncate">{user?.email}</p>
                   <div className="mt-1.5 inline-flex items-center space-x-1 px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-medium">
-                    <Shield className="w-2.5 h-2.5" />
+                    <ShieldCheck className="w-3 h-3" strokeWidth={1.75} />
                     <span>{user?.role}</span>
                   </div>
                 </div>
@@ -186,9 +215,9 @@ export const TopNav: React.FC<TopNavProps> = ({
                       onOpenArchitecture();
                       setIsUserMenuOpen(false);
                     }}
-                    className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+                    className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group"
                   >
-                    <Cpu className="w-3.5 h-3.5" />
+                    <Workflow className="w-3.5 h-3.5 text-indigo-500 group-hover:scale-105 transition-transform" strokeWidth={1.75} />
                     <span>Architecture Graph</span>
                   </button>
 
@@ -197,9 +226,11 @@ export const TopNav: React.FC<TopNavProps> = ({
                       onOpenAwsConfig();
                       setIsUserMenuOpen(false);
                     }}
-                    className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+                    className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group"
                   >
-                    <Sliders className="w-3.5 h-3.5" />
+                    <motion.div whileHover={{ rotate: 20 }} transition={{ duration: 0.2 }}>
+                      <Settings2 className="w-3.5 h-3.5 text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white" strokeWidth={1.75} />
+                    </motion.div>
                     <span>Pipeline Settings</span>
                   </button>
                 </div>
@@ -221,7 +252,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                       >
                         <span className="truncate">{demoUser.name}</span>
                         {user?.email === demoUser.email && (
-                          <Check className="w-3.5 h-3.5 text-blue-500" />
+                          <Check className="w-3.5 h-3.5 text-blue-500" strokeWidth={2} />
                         )}
                       </button>
                     ))}
@@ -237,7 +268,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                     }}
                     className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors"
                   >
-                    <LogOut className="w-3.5 h-3.5" />
+                    <LogOut className="w-3.5 h-3.5" strokeWidth={1.75} />
                     <span>Sign Out</span>
                   </button>
                 </div>

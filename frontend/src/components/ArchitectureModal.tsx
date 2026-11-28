@@ -1,6 +1,8 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   X,
+  Workflow,
   Cpu,
   Layers,
   ShieldCheck,
@@ -10,7 +12,7 @@ import {
   Database,
   Cloud,
   FileCode,
-  CheckCircle,
+  CircleCheck,
 } from 'lucide-react';
 
 interface ArchitectureModalProps {
@@ -72,7 +74,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
       title: 'S3 Processed',
       subtitle: 'processed/ WebP Tiers',
       desc: 'Thumbnails, medium & large tiered distribution',
-      icon: CheckCircle,
+      icon: CircleCheck,
       color: 'text-emerald-500',
       badge: 'CDN Ready',
     },
@@ -95,7 +97,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
         <div className="px-6 py-4 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center">
-              <Cpu className="w-4 h-4" />
+              <Workflow className="w-4 h-4" strokeWidth={1.75} />
             </div>
             <div>
               <h3 className="font-display font-semibold text-sm text-[#171717] dark:text-white">
@@ -106,12 +108,14 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
               </p>
             </div>
           </div>
-          <button
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.92 }}
             onClick={onClose}
             className="p-1.5 rounded-xl text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
           >
-            <X className="w-4 h-4" />
-          </button>
+            <X className="w-4 h-4" strokeWidth={1.75} />
+          </motion.button>
         </div>
 
         {/* Content */}

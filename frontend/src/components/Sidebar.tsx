@@ -1,17 +1,15 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
-  UploadCloud,
+  CloudUpload,
   Images,
-  BarChart2,
-  Cpu,
-  Sliders,
+  ChartNoAxesCombined,
+  Workflow,
+  Settings2,
   ChevronLeft,
   ChevronRight,
   Layers,
-  Sparkles,
-  ExternalLink,
-  ShieldCheck,
 } from 'lucide-react';
 import { AwsConfig, ViewTab } from '../types';
 
@@ -48,7 +46,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       id: 'upload' as ViewTab,
       label: 'Image Upload',
-      icon: UploadCloud,
+      icon: CloudUpload,
       badge: 'Dropzone',
     },
     {
@@ -60,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       id: 'analytics' as ViewTab,
       label: 'Analytics',
-      icon: BarChart2,
+      icon: ChartNoAxesCombined,
       badge: null,
     },
   ];
@@ -86,11 +84,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Brand & Logo Header */}
         <div className="h-16 px-5 flex items-center justify-between border-b border-black/[0.05] dark:border-white/[0.06]">
           <div className="flex items-center space-x-3 overflow-hidden">
-            <div className="relative flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="relative flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm cursor-pointer"
+            >
               <div className="w-full h-full rounded-[11px] bg-white dark:bg-[#12131A] flex items-center justify-center">
-                <Layers className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" />
+                <Layers className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" strokeWidth={1.75} />
               </div>
-            </div>
+            </motion.div>
             {!isCollapsed && (
               <div className="flex flex-col min-w-0">
                 <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
@@ -104,13 +106,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Collapse Toggle (Desktop only) */}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
             onClick={onToggleCollapse}
             className="hidden lg:flex p-1.5 rounded-lg text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label="Toggle sidebar collapse"
           >
-            {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-          </button>
+            {isCollapsed ? (
+              <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
+            ) : (
+              <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
+            )}
+          </motion.button>
         </div>
 
         {/* Navigation Sections */}
@@ -135,19 +145,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     onCloseMobile();
                   }}
                   title={isCollapsed ? item.label : undefined}
-                  className={`group relative w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all duration-150 ${
+                  className={`group relative w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-white dark:bg-white/[0.1] text-[#2563EB] dark:text-white shadow-sm border border-black/[0.04] dark:border-white/[0.08]'
                       : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                   } ${isCollapsed ? 'justify-center px-0' : ''}`}
                 >
-                  <Icon
-                    className={`w-4 h-4 flex-shrink-0 transition-colors ${
-                      isActive
-                        ? 'text-[#2563EB] dark:text-blue-400'
-                        : 'text-[#737373] dark:text-[#A1A1AA] group-hover:text-[#171717] dark:group-hover:text-white'
-                    }`}
-                  />
+                  <motion.div
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ duration: 0.18, ease: 'easeOut' }}
+                    className="flex-shrink-0"
+                  >
+                    <Icon
+                      className={`w-4 h-4 transition-colors duration-200 ${
+                        isActive
+                          ? 'text-[#2563EB] dark:text-blue-400 drop-shadow-sm'
+                          : 'text-[#737373] dark:text-[#A1A1AA] group-hover:text-[#171717] dark:group-hover:text-white'
+                      }`}
+                      strokeWidth={1.75}
+                    />
+                  </motion.div>
+
                   {!isCollapsed && (
                     <span className="flex-1 text-left truncate">{item.label}</span>
                   )}
@@ -183,7 +201,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 isCollapsed ? 'justify-center px-0' : ''
               }`}
             >
-              <Cpu className="w-4 h-4 flex-shrink-0 text-indigo-500 group-hover:scale-110 transition-transform" />
+              <motion.div
+                whileHover={{ scale: 1.08 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="flex-shrink-0"
+              >
+                <Workflow
+                  className="w-4 h-4 text-indigo-500 dark:text-indigo-400 transition-colors"
+                  strokeWidth={1.75}
+                />
+              </motion.div>
               {!isCollapsed && (
                 <div className="flex-1 flex items-center justify-between min-w-0">
                   <span className="truncate">Architecture</span>
@@ -205,7 +232,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 isCollapsed ? 'justify-center px-0' : ''
               }`}
             >
-              <Sliders className="w-4 h-4 flex-shrink-0 text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white transition-colors" />
+              <motion.div
+                whileHover={{ rotate: 20 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                className="flex-shrink-0"
+              >
+                <Settings2
+                  className="w-4 h-4 text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white transition-colors"
+                  strokeWidth={1.75}
+                />
+              </motion.div>
               {!isCollapsed && <span className="flex-1 text-left truncate">Settings</span>}
             </button>
           </div>
@@ -213,7 +249,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Bottom Engine Badge / Pipeline Status */}
         <div className="p-3 border-t border-black/[0.05] dark:border-white/[0.06]">
-          <div
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.15 }}
             onClick={onOpenSettings}
             className={`p-3 rounded-xl cursor-pointer transition-all ${
               awsConfig.mode === 'live'
@@ -251,7 +290,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </aside>
     </>

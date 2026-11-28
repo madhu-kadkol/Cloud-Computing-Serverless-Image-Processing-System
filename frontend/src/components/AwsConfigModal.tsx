@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, Sliders, CheckCircle2, RotateCcw, Cloud, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { X, Settings2, CircleCheck, RefreshCw, Database, Zap } from 'lucide-react';
 import { AwsConfig } from '../types';
 import { saveAwsConfig } from '../services/api';
 import { simulator } from '../services/imageSimulator';
@@ -50,17 +51,21 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-black/[0.05] dark:border-white/[0.06]">
           <div className="flex items-center space-x-2">
-            <Sliders className="w-4 h-4 text-[#2563EB]" />
+            <motion.div whileHover={{ rotate: 20 }} transition={{ duration: 0.2 }}>
+              <Settings2 className="w-4 h-4 text-[#2563EB]" strokeWidth={1.75} />
+            </motion.div>
             <h3 className="font-display font-semibold text-sm text-[#171717] dark:text-white">
               Cloud Runtime Configuration
             </h3>
           </div>
-          <button
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.92 }}
             onClick={onClose}
             className="p-1 rounded-xl text-[#737373] hover:text-[#171717] dark:hover:text-white"
           >
-            <X className="w-4 h-4" />
-          </button>
+            <X className="w-4 h-4" strokeWidth={1.75} />
+          </motion.button>
         </div>
 
         {/* Mode Selector */}
@@ -97,7 +102,7 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
               }`}
             >
               <div className="flex items-center space-x-1.5 font-semibold text-xs text-[#171717] dark:text-white">
-                <Cloud className="w-3.5 h-3.5 text-emerald-500" />
+                <Database className="w-3.5 h-3.5 text-emerald-500" strokeWidth={1.75} />
                 <span>Live AWS</span>
               </div>
               <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA] mt-1">
@@ -157,7 +162,8 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
             <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">
               Reset demo images & stats
             </span>
-            <button
+            <motion.button
+              whileTap={{ scale: 0.95 }}
               type="button"
               onClick={() => {
                 simulator.resetToSamples();
@@ -165,9 +171,9 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
               }}
               className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl text-xs font-medium text-[#737373] hover:text-[#171717] dark:hover:text-white bg-black/[0.03] dark:bg-white/[0.04] hover:bg-black/[0.06] transition-colors"
             >
-              <RotateCcw className="w-3 h-3" />
+              <RefreshCw className="w-3 h-3" strokeWidth={1.75} />
               <span>Reset State</span>
-            </button>
+            </motion.button>
           </div>
         )}
 
@@ -180,20 +186,22 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
           >
             Cancel
           </button>
-          <button
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             type="button"
             onClick={handleSave}
             className="px-4 py-1.5 rounded-xl text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors flex items-center space-x-1.5"
           >
             {savedSuccess ? (
               <>
-                <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                <CircleCheck className="w-3.5 h-3.5 text-white" strokeWidth={1.75} />
                 <span>Saved</span>
               </>
             ) : (
               <span>Save Configuration</span>
             )}
-          </button>
+          </motion.button>
         </div>
 
       </div>

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Search,
   ArrowUpDown,
   Download,
   Trash2,
   Maximize2,
-  Layers,
+  Images as ImagesIcon,
+  ListFilter,
   Sparkles,
 } from 'lucide-react';
 import { ImageItem } from '../types';
@@ -63,36 +65,44 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
       {/* Control Bar: Filters, Search & Sort */}
       <div className="glass-panel p-2.5 rounded-2xl flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         
-        {/* Status Segmented Control */}
-        <div className="inline-flex p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] text-xs">
-          {(['ALL', 'COMPLETED', 'PROCESSING', 'FAILED'] as const).map((st) => {
-            const count =
-              st === 'ALL'
-                ? images.length
-                : images.filter((i) => i.status === st || (st === 'PROCESSING' && i.status === 'PENDING')).length;
+        {/* Status Segmented Control with ListFilter Icon */}
+        <div className="flex items-center space-x-2">
+          <div className="hidden sm:flex items-center text-[#737373] dark:text-[#A1A1AA] pl-1">
+            <ListFilter className="w-4 h-4" strokeWidth={1.75} />
+          </div>
+          <div className="inline-flex p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] text-xs">
+            {(['ALL', 'COMPLETED', 'PROCESSING', 'FAILED'] as const).map((st) => {
+              const count =
+                st === 'ALL'
+                  ? images.length
+                  : images.filter((i) => i.status === st || (st === 'PROCESSING' && i.status === 'PENDING')).length;
 
-            return (
-              <button
-                key={st}
-                onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 flex items-center space-x-1.5 ${
-                  statusFilter === st
-                    ? 'bg-white dark:bg-white/[0.1] text-[#171717] dark:text-white shadow-sm border border-black/[0.04] dark:border-white/[0.08]'
-                    : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
-                }`}
-              >
-                <span>{st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}</span>
-                <span className="text-[10px] opacity-70 font-mono">({count})</span>
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={st}
+                  onClick={() => setStatusFilter(st)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 flex items-center space-x-1.5 ${
+                    statusFilter === st
+                      ? 'bg-white dark:bg-white/[0.1] text-[#171717] dark:text-white shadow-sm border border-black/[0.04] dark:border-white/[0.08]'
+                      : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
+                  }`}
+                >
+                  <span>{st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}</span>
+                  <span className="text-[10px] opacity-70 font-mono">({count})</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Search & Sort Controls */}
         <div className="flex items-center space-x-2">
           {/* Search Box */}
-          <div className="relative flex-1 sm:w-56">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA]" />
+          <div className="relative flex-1 sm:w-56 group">
+            <Search
+              className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA] group-focus-within:text-[#2563EB] transition-colors"
+              strokeWidth={1.75}
+            />
             <input
               type="text"
               placeholder="Filter by name or ID..."
@@ -114,7 +124,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
               <option value="size">File size</option>
               <option value="savings">Compression savings</option>
             </select>
-            <ArrowUpDown className="w-3 h-3 absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none" />
+            <ArrowUpDown className="w-3 h-3 absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none" strokeWidth={1.75} />
           </div>
         </div>
 
@@ -147,7 +157,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center text-xs text-[#A1A1AA]">
-                      <Layers className="w-6 h-6 mb-1 text-[#A1A1AA]" />
+                      <ImagesIcon className="w-6 h-6 mb-1 text-[#A1A1AA]" strokeWidth={1.75} />
                       <span>Processing</span>
                     </div>
                   )}
@@ -166,15 +176,18 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                   {image.savingsPercent && Number(image.savingsPercent) > 0 && (
                     <div className="absolute top-2.5 right-2.5">
                       <span className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-medium bg-emerald-500/80 text-white backdrop-blur-md shadow-sm">
-                        <Sparkles className="w-2.5 h-2.5" />
+                        <Sparkles className="w-2.5 h-2.5" strokeWidth={1.75} />
                         <span>-{image.savingsPercent}%</span>
                       </span>
                     </div>
                   )}
 
-                  {/* Hover Overlay Action Bar */}
-                  <div className="absolute inset-0 bg-black/30 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2">
-                    <button
+                  {/* Hover Overlay Action Bar with motion micro-interactions */}
+                  <div className="absolute inset-0 bg-black/35 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center space-x-2">
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.94 }}
+                      transition={{ duration: 0.15 }}
                       onClick={(e) => {
                         e.stopPropagation();
                         onSelectImage(image);
@@ -182,10 +195,14 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                       className="p-2 rounded-xl bg-white/90 text-[#171717] hover:bg-white shadow-sm transition-all"
                       title="Inspect variants"
                     >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    </button>
+                      <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    </motion.button>
+
                     {image.versions?.large?.url && (
-                      <button
+                      <motion.button
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ y: 2, scale: 0.94 }}
+                        transition={{ duration: 0.15 }}
                         onClick={(e) => {
                           e.stopPropagation();
                           triggerDownload(image.versions!.large!.url, `${image.filename}-large.webp`);
@@ -193,10 +210,14 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                         className="p-2 rounded-xl bg-white/90 text-[#171717] hover:bg-white shadow-sm transition-all"
                         title="Download Large WebP"
                       >
-                        <Download className="w-3.5 h-3.5" />
-                      </button>
+                        <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      </motion.button>
                     )}
-                    <button
+
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      transition={{ duration: 0.15 }}
                       onClick={(e) => {
                         e.stopPropagation();
                         if (confirm(`Delete ${image.filename}?`)) {
@@ -206,8 +227,8 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                       className="p-2 rounded-xl bg-white/90 text-red-600 hover:bg-white shadow-sm transition-all"
                       title="Delete asset"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                      <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    </motion.button>
                   </div>
                 </div>
 
@@ -238,9 +259,9 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
         </div>
       ) : (
         <div className="glass-panel rounded-2xl p-12 text-center text-xs text-[#737373] dark:text-[#A1A1AA]">
-          <Layers className="w-8 h-8 mx-auto mb-2 opacity-40" />
-          <p className="font-medium text-[#171717] dark:text-white">No images match your criteria</p>
-          <p className="text-[11px] text-[#737373] mt-1">Try adjusting the status filter or clearing your search query.</p>
+          <ImagesIcon className="w-8 h-8 mx-auto mb-2 opacity-40" strokeWidth={1.75} />
+          <p className="font-display font-semibold text-[#171717] dark:text-white">No images match your criteria</p>
+          <p className="text-[11px] text-[#737373] mt-1 font-sans">Try adjusting the status filter or clearing your search query.</p>
         </div>
       )}
 

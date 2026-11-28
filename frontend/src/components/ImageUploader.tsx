@@ -1,13 +1,13 @@
 import React, { useState, useRef, useCallback } from 'react';
+import { motion } from 'framer-motion';
 import {
-  UploadCloud,
+  CloudUpload,
   X,
-  CheckCircle,
-  AlertCircle,
-  Loader2,
+  CircleCheck,
+  CircleAlert,
+  RefreshCw,
   Trash2,
   ArrowRight,
-  FileImage,
   Sparkles,
 } from 'lucide-react';
 import { UploadQueueItem, ImageItem } from '../types';
@@ -194,14 +194,14 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       
-      {/* Frosted Dropzone Area */}
+      {/* Frosted Dropzone Area with Upload Icon Micro-Interaction */}
       <div
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`glass-panel rounded-2xl p-8 sm:p-12 text-center border-2 border-dashed transition-all duration-200 cursor-pointer relative overflow-hidden ${
+        className={`glass-panel rounded-2xl p-8 sm:p-12 text-center border-2 border-dashed transition-all duration-200 cursor-pointer relative overflow-hidden group ${
           dragActive
             ? 'border-[#2563EB] bg-blue-500/[0.08] shadow-glass-hover scale-[1.01]'
             : 'border-black/[0.12] dark:border-white/[0.12] hover:border-[#2563EB]/70 hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
@@ -217,15 +217,21 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
         />
 
         <div className="flex flex-col items-center justify-center space-y-3.5 max-w-md mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#2563EB]/15 to-[#60A5FA]/20 dark:from-blue-600/20 dark:to-indigo-500/20 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shadow-subtle border border-[#2563EB]/20">
-            <UploadCloud className="w-7 h-7" />
-          </div>
+          {/* Upload Icon Container: Upward movement on hover, gentle bounce on drop */}
+          <motion.div
+            animate={dragActive ? { scale: [1, 1.15, 0.95, 1], y: -4 } : { y: 0 }}
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#2563EB]/15 to-[#60A5FA]/20 dark:from-blue-600/20 dark:to-indigo-500/20 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shadow-subtle border border-[#2563EB]/20"
+          >
+            <CloudUpload className="w-7 h-7" strokeWidth={1.75} />
+          </motion.div>
 
           <div>
             <h3 className="font-display font-semibold text-sm sm:text-base text-[#171717] dark:text-white">
               Drag and drop master images here
             </h3>
-            <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-1">
+            <p className="text-xs text-[#737373] dark:text-[#A1A1AA] mt-1 font-sans">
               or <span className="text-[#2563EB] dark:text-blue-400 font-medium">browse files</span> from your local filesystem
             </p>
           </div>
@@ -240,7 +246,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
             <span className="px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06]">
               WebP
             </span>
-            <span className="text-[10px] text-[#A1A1AA]">• Max 25 MB per asset</span>
+            <span className="text-[10px] text-[#A1A1AA] font-sans">• Max 25 MB per asset</span>
           </div>
         </div>
 
@@ -253,7 +259,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       {/* General Error Banner */}
       {generalError && (
         <div className="glass-panel p-3.5 rounded-xl border border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400 flex items-center space-x-2 text-xs">
-          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />
           <span>{generalError}</span>
         </div>
       )}
@@ -265,7 +271,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
           {/* Header */}
           <div className="px-5 py-3.5 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">
             <div className="flex items-center space-x-2.5">
-              <span className="font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+              <span className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
                 Upload Queue
               </span>
               <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#737373] dark:text-[#A1A1AA]">
@@ -275,42 +281,48 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
 
             <div className="flex items-center space-x-2">
               {hasPending && (
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={handleStartAll}
                   disabled={isProcessingQueue}
                   className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors flex items-center space-x-1.5 disabled:opacity-60"
                 >
                   {isProcessingQueue ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
                       <span>Processing...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
                       <span>Start Pipeline</span>
                     </>
                   )}
-                </button>
+                </motion.button>
               )}
 
               {completedCount > 0 && (
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={onGoToGallery}
                   className="px-3 py-1.5 rounded-xl text-xs font-medium text-[#2563EB] dark:text-blue-400 hover:bg-blue-500/10 transition-colors flex items-center space-x-1"
                 >
                   <span>Open Gallery</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </motion.button>
               )}
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={clearQueue}
                 className="p-1.5 rounded-xl text-[#737373] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors"
                 title="Clear queue"
               >
-                <Trash2 className="w-4 h-4" />
-              </button>
+                <Trash2 className="w-4 h-4" strokeWidth={1.75} />
+              </motion.button>
             </div>
           </div>
 
@@ -361,48 +373,57 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                 {/* Right Status & Action */}
                 <div className="flex items-center space-x-3 flex-shrink-0">
                   {item.status === 'queued' && (
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => uploadSingleItem(item)}
                       className="px-2.5 py-1 rounded-lg text-xs font-medium text-[#2563EB] dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 transition-colors"
                     >
                       Process
-                    </button>
+                    </motion.button>
                   )}
 
                   {item.status === 'uploading' && (
                     <div className="flex items-center space-x-1.5 text-xs text-[#2563EB] dark:text-blue-400">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
                       <span className="font-mono text-[11px]">{item.progress}% S3</span>
                     </div>
                   )}
 
                   {item.status === 'processing' && (
                     <div className="flex items-center space-x-1.5 text-xs text-amber-600 dark:text-amber-400">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
                       <span className="font-mono text-[11px]">Lambda Pillow</span>
                     </div>
                   )}
 
                   {item.status === 'completed' && (
-                    <div className="flex items-center space-x-1 text-xs text-emerald-600 dark:text-emerald-400">
-                      <CheckCircle className="w-4 h-4" />
+                    <motion.div
+                      initial={{ scale: 0.8 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                      className="flex items-center space-x-1 text-xs text-emerald-600 dark:text-emerald-400"
+                    >
+                      <CircleCheck className="w-4 h-4 text-emerald-500" strokeWidth={1.75} />
                       <span className="font-medium text-[11px]">WebP Ready</span>
-                    </div>
+                    </motion.div>
                   )}
 
                   {item.status === 'error' && (
                     <div className="flex items-center space-x-1 text-xs text-red-600 dark:text-red-400">
-                      <AlertCircle className="w-4 h-4" />
+                      <CircleAlert className="w-4 h-4" strokeWidth={1.75} />
                       <span className="font-medium text-[11px]">Failed</span>
                     </div>
                   )}
 
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.15 }}
+                    whileTap={{ scale: 0.88 }}
                     onClick={() => removeItem(item.id)}
                     className="p-1 rounded-lg text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
                   >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
+                    <X className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  </motion.button>
                 </div>
 
               </div>

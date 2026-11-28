@@ -1,14 +1,12 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { DashboardStats } from '../types';
 import { formatBytes } from '../utils/formatters';
 import {
-  Image as ImageIcon,
-  CheckCircle2,
-  HardDrive,
-  Sparkles,
-  TrendingDown,
-  TrendingUp,
-  AlertTriangle,
+  Images,
+  CircleCheck,
+  Database,
+  ChartNoAxesCombined,
 } from 'lucide-react';
 
 interface StatsCardsProps {
@@ -25,13 +23,17 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       
       {/* Metric 1: Total Images */}
-      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+      <motion.div
+        whileHover={{ y: -2 }}
+        transition={{ duration: 0.18, ease: 'easeOut' }}
+        className="glass-panel rounded-2xl p-5 relative overflow-hidden shadow-panel hover:shadow-glass-hover transition-shadow"
+      >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider font-sans">
             Total Images
           </span>
           <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
-            <ImageIcon className="w-4 h-4" />
+            <Images className="w-4 h-4" strokeWidth={1.75} />
           </div>
         </div>
 
@@ -50,16 +52,20 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
             {stats.pending} in queue
           </span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Metric 2: Images Processed */}
-      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+      <motion.div
+        whileHover={{ y: -2 }}
+        transition={{ duration: 0.18, ease: 'easeOut' }}
+        className="glass-panel rounded-2xl p-5 relative overflow-hidden shadow-panel hover:shadow-glass-hover transition-shadow"
+      >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider font-sans">
             Images Processed
           </span>
           <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <CheckCircle2 className="w-4 h-4" />
+            <CircleCheck className="w-4 h-4" strokeWidth={1.75} />
           </div>
         </div>
 
@@ -78,16 +84,20 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
             {successRate}% rate
           </span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Metric 3: Storage Used */}
-      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+      <motion.div
+        whileHover={{ y: -2 }}
+        transition={{ duration: 0.18, ease: 'easeOut' }}
+        className="glass-panel rounded-2xl p-5 relative overflow-hidden shadow-panel hover:shadow-glass-hover transition-shadow"
+      >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider font-sans">
             Storage Used
           </span>
           <div className="w-8 h-8 rounded-xl bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center">
-            <HardDrive className="w-4 h-4" />
+            <Database className="w-4 h-4" strokeWidth={1.75} />
           </div>
         </div>
 
@@ -106,16 +116,20 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
             {formatBytes(stats.totalOptimizedBytes)}
           </span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Metric 4: Space Saved */}
-      <div className="glass-panel rounded-2xl p-5 relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glass-hover">
+      <motion.div
+        whileHover={{ y: -2 }}
+        transition={{ duration: 0.18, ease: 'easeOut' }}
+        className="glass-panel rounded-2xl p-5 relative overflow-hidden shadow-panel hover:shadow-glass-hover transition-shadow"
+      >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider">
+          <span className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] uppercase tracking-wider font-sans">
             Space Saved
           </span>
           <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <Sparkles className="w-4 h-4" />
+            <ChartNoAxesCombined className="w-4 h-4" strokeWidth={1.75} />
           </div>
         </div>
 
@@ -134,7 +148,7 @@ export const StatsCards: React.FC<StatsCardsProps> = ({ stats }) => {
             WebP Lanczos
           </span>
         </div>
-      </div>
+      </motion.div>
 
     </div>
   );
