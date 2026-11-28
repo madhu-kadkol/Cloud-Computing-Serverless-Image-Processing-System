@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.74);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.50);
+  --glass-bg-floating: rgba(255, 255, 255, 0.84);
+  --glass-blur: 24px;
+  --glass-blur-subtle: 14px;
+  --glass-blur-floating: 32px;
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-subtle: rgba(255, 255, 255, 0.65);
+  --glass-border-edge: rgba(20, 20, 30, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+  --glass-shadow-floating: 0 16px 48px -4px rgba(0, 0, 0, 0.07), 0 4px 16px -2px rgba(0, 0, 0, 0.03);
+  --glass-radius-panel: 20px;
+  --glass-radius-card: 16px;
+  --glass-radius-btn: 12px;
+}
+
+.dark {
+  --glass-bg: rgba(18, 19, 26, 0.72);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.04);
+  --glass-bg-floating: rgba(20, 21, 30, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-subtle: rgba(255, 255, 255, 0.06);
+  --glass-border-edge: rgba(255, 255, 255, 0.06);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 36px 0 rgba(0, 0, 0, 0.35), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --glass-shadow-floating: 0 20px 60px -8px rgba(0, 0, 0, 0.6), 0 8px 24px -4px rgba(0, 0, 0, 0.4);
+}
+
 @layer base {
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -11,7 +41,7 @@
   }
 
   .dark body {
-    background-color: #0B0C10;
+    background-color: #0A0B0E;
     color: #F4F4F5;
   }
 
@@ -21,54 +51,78 @@
   }
 }
 
-/* Glassmorphism primitives */
-.glass-panel {
-  background-color: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+/* 1. Primary Liquid Glass Material */
+.glass-panel, .liquid-glass-primary {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
 }
 
-.dark .glass-panel {
-  background-color: rgba(18, 19, 26, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 28px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-}
-
-.glass-card {
-  background-color: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 2px 12px -1px rgba(0, 0, 0, 0.03), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
-}
-
-.dark .glass-card {
-  background-color: rgba(22, 23, 32, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 2px 16px -1px rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+/* 2. Secondary Liquid Glass Material (nested controls, tags) */
+.glass-card, .liquid-glass-secondary {
+  background-color: var(--glass-bg-subtle);
+  backdrop-filter: blur(var(--glass-blur-subtle));
+  -webkit-backdrop-filter: blur(var(--glass-blur-subtle));
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
 }
 
 .glass-subtle {
-  background-color: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background-color: var(--glass-bg-subtle);
+  backdrop-filter: blur(var(--glass-blur-subtle));
+  -webkit-backdrop-filter: blur(var(--glass-blur-subtle));
+  border: 1px solid var(--glass-border-subtle);
 }
 
-.dark .glass-subtle {
-  background-color: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+/* 3. Floating Liquid Glass Material (floating topbar, floating sidebar, modals, dropdowns) */
+.glass-floating, .liquid-glass-floating {
+  background-color: var(--glass-bg-floating);
+  backdrop-filter: blur(var(--glass-blur-floating));
+  -webkit-backdrop-filter: blur(var(--glass-blur-floating));
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow-floating);
 }
 
-/* Restrained scrollbar */
+/* Liquid Glass Interactive Buttons */
+.btn-liquid-secondary {
+  background-color: var(--glass-bg-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-liquid-secondary:hover {
+  background-color: var(--glass-bg);
+  border-color: var(--glass-border);
+  transform: translateY(-0.5px);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Fallback for unsupported backdrop-filter */
+@supports not (backdrop-filter: blur(20px)) {
+  .glass-panel, .glass-floating, .glass-card, .liquid-glass-primary, .liquid-glass-floating {
+    background-color: #FFFFFF !important;
+  }
+  .dark .glass-panel, .dark .glass-floating, .dark .glass-card, .dark .liquid-glass-primary, .dark .liquid-glass-floating {
+    background-color: #12131A !important;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean restrained scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

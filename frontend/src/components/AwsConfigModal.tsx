@@ -46,7 +46,7 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="glass-panel w-full max-w-md rounded-2xl border border-white/80 dark:border-white/[0.1] shadow-overlay p-6 space-y-5 text-xs bg-white/90 dark:bg-[#12131A]/95">
+      <div className="glass-floating w-full max-w-md rounded-2xl border border-white/85 dark:border-white/[0.12] shadow-floating p-6 space-y-5 text-xs">
         
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-black/[0.05] dark:border-white/[0.06]">

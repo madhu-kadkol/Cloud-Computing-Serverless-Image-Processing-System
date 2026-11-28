@@ -73,13 +73,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Sidebar Container */}
+      {/* Floating Liquid Glass Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 bottom-0 left-0 lg:top-3 lg:bottom-3 lg:left-3 z-50 flex flex-col transition-all duration-300 ease-in-out ${
           isCollapsed ? 'w-20' : 'w-64'
         } ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        } glass-panel border-r border-black/[0.06] dark:border-white/[0.08] bg-white/75 dark:bg-[#0E0F15]/80 backdrop-blur-2xl shadow-[4px_0_30px_rgba(0,0,0,0.03)]`}
+        } glass-floating lg:rounded-2xl border-r lg:border border-white/80 dark:border-white/[0.1] shadow-floating`}
       >
         {/* Brand & Logo Header */}
         <div className="h-16 px-5 flex items-center justify-between border-b border-black/[0.05] dark:border-white/[0.06]">
@@ -147,8 +147,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   title={isCollapsed ? item.label : undefined}
                   className={`group relative w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-white dark:bg-white/[0.1] text-[#2563EB] dark:text-white shadow-sm border border-black/[0.04] dark:border-white/[0.08]'
-                      : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                      ? 'bg-white/85 dark:bg-white/[0.12] text-[#2563EB] dark:text-white shadow-sm border border-white dark:border-white/[0.15] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95)]'
+                      : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-white/40 dark:hover:bg-white/[0.05]'
                   } ${isCollapsed ? 'justify-center px-0' : ''}`}
                 >
                   <motion.div

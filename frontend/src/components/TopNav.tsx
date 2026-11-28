@@ -81,7 +81,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   return (
     <header className="sticky top-3 z-30 mb-6 mx-auto w-full max-w-7xl">
-      <div className="glass-panel rounded-2xl px-4 sm:px-5 py-2.5 flex items-center justify-between gap-4 transition-all duration-200">
+      <div className="glass-floating rounded-2xl px-4 sm:px-5 py-2.5 flex items-center justify-between gap-4 transition-all duration-200 border border-white/85 dark:border-white/[0.1] shadow-floating">
         
         {/* Left: Mobile Toggle & Breadcrumbs */}
         <div className="flex items-center space-x-3 min-w-0">
@@ -196,9 +196,9 @@ export const TopNav: React.FC<TopNavProps> = ({
               <ChevronDown className="w-3.5 h-3.5 text-[#737373] dark:text-[#A1A1AA]" strokeWidth={1.75} />
             </motion.button>
 
-            {/* Frosted Dropdown Menu */}
+            {/* Frosted VisionOS Liquid Glass Dropdown Menu */}
             {isUserMenuOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-2xl glass-panel bg-white/90 dark:bg-[#12131A]/90 p-2 shadow-overlay border border-black/[0.06] dark:border-white/[0.08] text-xs z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 mt-2 w-64 rounded-2xl glass-floating p-2.5 shadow-floating border border-white/85 dark:border-white/[0.12] text-xs z-50 animate-in fade-in zoom-in-95 duration-150">
                 <div className="px-3 py-2 border-b border-black/[0.05] dark:border-white/[0.06]">
                   <p className="font-semibold text-[#171717] dark:text-white">{user?.name}</p>
                   <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA] truncate">{user?.email}</p>

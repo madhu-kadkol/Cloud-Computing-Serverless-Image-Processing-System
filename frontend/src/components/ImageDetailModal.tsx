@@ -58,7 +58,7 @@ export const ImageDetailModal: React.FC<ImageDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="glass-panel w-full max-w-4xl max-h-[90vh] rounded-2xl border border-white/80 dark:border-white/[0.1] shadow-overlay flex flex-col overflow-hidden animate-in zoom-in-95 duration-150 bg-white/85 dark:bg-[#12131A]/90">
+      <div className="glass-floating w-full max-w-4xl max-h-[90vh] rounded-2xl border border-white/85 dark:border-white/[0.12] shadow-floating flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
         
         {/* Header */}
         <div className="px-6 py-4 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">

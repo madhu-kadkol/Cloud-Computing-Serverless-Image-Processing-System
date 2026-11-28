@@ -173,7 +173,7 @@ export const App: React.FC = () => {
       {/* Main Content Workspace Column */}
       <div
         className={`flex-1 flex flex-col min-h-screen transition-all duration-300 relative z-10 ${
-          isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'
+          isSidebarCollapsed ? 'lg:pl-24' : 'lg:pl-72'
         }`}
       >
         {/* Floating Frosted Top Navigation */}

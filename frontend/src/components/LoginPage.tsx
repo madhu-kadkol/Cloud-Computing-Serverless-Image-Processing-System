@@ -115,7 +115,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
       {/* Center Auth Card */}
       <main className="relative z-10 w-full max-w-md mx-auto px-4 py-8">
-        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/80 dark:border-white/[0.1] shadow-overlay space-y-6 bg-white/80 dark:bg-[#12131A]/85 backdrop-blur-2xl">
+        <div className="glass-floating p-6 sm:p-8 rounded-3xl border border-white/85 dark:border-white/[0.12] shadow-floating space-y-6">
           
           {/* Header Title */}
           <div className="text-center space-y-1">

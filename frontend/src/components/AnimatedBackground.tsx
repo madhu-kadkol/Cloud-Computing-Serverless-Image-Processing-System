@@ -78,13 +78,13 @@ export const AnimatedBackground: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none select-none z-0 overflow-hidden">
-      {/* Soft ambient visionOS light gradients */}
-      <div className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-br from-blue-200/20 via-indigo-100/15 to-transparent dark:from-blue-600/10 dark:via-indigo-900/10 dark:to-transparent blur-[120px] pointer-events-none" />
-      <div className="absolute top-[25%] -right-[15%] w-[45vw] h-[45vw] rounded-full bg-gradient-to-bl from-sky-100/25 via-slate-200/15 to-transparent dark:from-cyan-900/10 dark:via-slate-900/10 dark:to-transparent blur-[130px] pointer-events-none" />
-      <div className="absolute -bottom-[20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tr from-slate-200/20 via-neutral-100/15 to-transparent dark:from-slate-950/20 dark:via-neutral-900/10 dark:to-transparent blur-[140px] pointer-events-none" />
+      {/* Subtle neutral Liquid Glass ambient lighting with gentle cool-gray variations */}
+      <div className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-slate-200/30 dark:bg-slate-800/10 blur-[140px] pointer-events-none" />
+      <div className="absolute top-[25%] -right-[15%] w-[50vw] h-[50vw] rounded-full bg-neutral-200/25 dark:bg-neutral-900/15 blur-[150px] pointer-events-none" />
+      <div className="absolute -bottom-[20%] left-[15%] w-[55vw] h-[55vw] rounded-full bg-slate-100/30 dark:bg-slate-900/10 blur-[150px] pointer-events-none" />
 
       {/* Grid Canvas */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-90" />
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-80" />
     </div>
   );
 };
