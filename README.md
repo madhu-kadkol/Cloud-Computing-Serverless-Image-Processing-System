@@ -17,6 +17,15 @@ Featuring an **Apple-inspired minimalist SaaS dashboard**, dark/light mode, real
 
 ---
 
+## 📊 Architecture Presentation (PPTX & Web Slides)
+
+Presented by Madhu • Event-Driven Cloud Architecture:
+- 📥 **Download PowerPoint Deck**: [`docs/Serverless-Image-Processing-System-Presentation.pptx`](docs/Serverless-Image-Processing-System-Presentation.pptx)
+- 🌐 **Interactive Web Presentation**: [`presentation/index.html`](presentation/index.html) (Keyboard navigable with Arrow keys)
+- 📄 **Slide Deck & Speaker Notes**: [`presentation/SLIDES.md`](presentation/SLIDES.md)
+
+---
+
 ## 🎬 Output Video & Demo Walkthrough
 
 Below is a live recorded walkthrough of the complete system in action:
