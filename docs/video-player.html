@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudOptix Demo Video Player</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: #0f1115;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: #181a20;
+      border: 1px solid #2a2e39;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .video-header {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2a2e39;
+    }
+    .video-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      background: #0071E3;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    .media-frame {
+      position: relative;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .meta-bar {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #8c93a0;
+      background: #14161c;
+    }
+    a.btn {
+      color: #fff;
+      background: #0071e3;
+      padding: 8px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="video-header">
+      <div class="video-title">
+        <span>🎬 CloudOptix Serverless Image Processing System Walkthrough</span>
+        <span class="badge">Production Demo</span>
+      </div>
+      <a href="http://localhost:3000" class="btn" target="_blank">Launch App ↗</a>
+    </div>
+    <div class="media-frame">
+      <img src="demo-walkthrough.gif" alt="CloudOptix Walkthrough Animation" />
+    </div>
+    <div class="meta-bar">
+      <span>Resolution: 960 × 600 • Seamless Loop • Auto-Playback</span>
+      <span>S3 Event-Driven • Python 3.12 Pillow • WebP Compression</span>
+    </div>
+  </div>
+</body>
+</html>

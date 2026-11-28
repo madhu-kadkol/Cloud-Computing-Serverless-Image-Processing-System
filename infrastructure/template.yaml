@@ -1,0 +1,218 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Serverless Image Processing System - SAM Template
+  Event-driven image compression & optimization using S3, Lambda (Python 3.12/Pillow), and DynamoDB.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: prod
+    AllowedValues: [dev, staging, prod]
+    Description: Application deployment environment.
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: Allowed CORS origin for S3 and API Gateway.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: python3.12
+    Architectures:
+      - arm64
+    Tracing: Active
+    Environment:
+      Variables:
+        ENV: !Ref Environment
+        POWERTOOLS_SERVICE_NAME: image-processing-service
+        LOG_LEVEL: INFO
+
+Resources:
+  #############################################################################
+  # S3 Bucket for Originals and Processed Variants
+  #############################################################################
+  ImageStorageBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "cloudoptix-images-${AWS::AccountId}-${AWS::Region}-${Environment}"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - "*"
+            AllowedMethods:
+              - GET
+              - PUT
+              - POST
+              - DELETE
+              - HEAD
+            AllowedOrigins:
+              - !Ref AllowedOrigin
+            ExposedHeaders:
+              - ETag
+              - Content-Disposition
+            MaxAge: 3600
+      LifecycleConfiguration:
+        Rules:
+          - Id: CleanIncompleteMultipartUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  #############################################################################
+  # DynamoDB Metadata Table
+  #############################################################################
+  ImagesMetadataTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "cloudoptix-image-metadata-${Environment}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: StatusCreatedAtIndex
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  #############################################################################
+  # HTTP API Gateway (v2)
+  #############################################################################
+  ImageHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods:
+          - GET
+          - POST
+          - DELETE
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+          - X-Amz-Date
+          - X-Api-Key
+          - X-Amz-Security-Token
+        MaxAge: 3600
+
+  #############################################################################
+  # Image Processor Lambda Function (Event Driven)
+  #############################################################################
+  ImageProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "cloudoptix-image-processor-${Environment}"
+      CodeUri: ../backend/lambda_processor/
+      Handler: lambda_function.lambda_handler
+      Timeout: 60
+      MemorySize: 1024
+      Environment:
+        Variables:
+          DYNAMODB_TABLE: !Ref ImagesMetadataTable
+          IMAGE_BUCKET: !Ref ImageStorageBucket
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref ImageStorageBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ImagesMetadataTable
+      Events:
+        S3NewOriginalUpload:
+          Type: S3
+          Properties:
+            Bucket: !Ref ImageStorageBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: originals/
+
+  #############################################################################
+  # REST API Lambda Handler Function
+  #############################################################################
+  ImageApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "cloudoptix-api-handler-${Environment}"
+      CodeUri: ../backend/api_lambdas/
+      Handler: handler.lambda_handler
+      Timeout: 30
+      MemorySize: 512
+      Environment:
+        Variables:
+          DYNAMODB_TABLE: !Ref ImagesMetadataTable
+          IMAGE_BUCKET: !Ref ImageStorageBucket
+          PRESIGNED_URL_EXPIRES_SEC: "900"
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref ImageStorageBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ImagesMetadataTable
+      Events:
+        PostUploadUrl:
+          Type: HttpApi
+          Properties:
+            Path: /upload-url
+            Method: post
+            ApiId: !Ref ImageHttpApi
+        GetImages:
+          Type: HttpApi
+          Properties:
+            Path: /images
+            Method: get
+            ApiId: !Ref ImageHttpApi
+        GetImageDetail:
+          Type: HttpApi
+          Properties:
+            Path: /images/{id}
+            Method: get
+            ApiId: !Ref ImageHttpApi
+        DownloadImage:
+          Type: HttpApi
+          Properties:
+            Path: /images/{id}/download
+            Method: get
+            ApiId: !Ref ImageHttpApi
+        DeleteImage:
+          Type: HttpApi
+          Properties:
+            Path: /images/{id}
+            Method: delete
+            ApiId: !Ref ImageHttpApi
+
+Outputs:
+  ImageBucketName:
+    Description: S3 Bucket Name for image storage
+    Value: !Ref ImageStorageBucket
+  ApiEndpoint:
+    Description: HTTP API Gateway endpoint base URL
+    Value: !Sub "https://${ImageHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  DynamoDBTableName:
+    Description: DynamoDB table name for image metadata
+    Value: !Ref ImagesMetadataTable
