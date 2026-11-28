@@ -18,10 +18,9 @@ export const App: React.FC = () => {
   const [user, setUser] = useState<AuthUser | null>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('login') === '1') return null; // Force login screen view
+      if (params.get('login') === '1') return null;
       const stored = getStoredUser();
       if (stored) return stored;
-      // Default to logged-in demo architect for seamless instant onboarding
       return DEMO_USERS.architect;
     }
     return null;
@@ -69,7 +68,7 @@ export const App: React.FC = () => {
     }
   }, [isDark]);
 
-  // Check URL params for tabs or modals (useful for deep-linking and automated demos)
+  // Deep-linking URL params
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get('tab') as ViewTab | null;
@@ -121,7 +120,6 @@ export const App: React.FC = () => {
     saveStoredUser(null);
   };
 
-  // If not authenticated, show modern Serverless Login Page with animated background
   if (!user) {
     return (
       <LoginPage
@@ -136,9 +134,9 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-apple-50 dark:bg-apple-dark text-apple-500 dark:text-neutral-100 transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#09090B] text-[#171717] dark:text-[#EDEDED] transition-colors duration-150">
       
-      {/* Sleek Apple-inspired Navigation Header */}
+      {/* Top Navigation */}
       <Header
         currentTab={currentTab}
         onTabChange={setCurrentTab}
@@ -151,54 +149,47 @@ export const App: React.FC = () => {
         onLogout={handleLogout}
       />
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      {/* Main Workspace Area */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
         
         {/* TAB 1: DASHBOARD */}
         {currentTab === 'dashboard' && (
-          <div className="space-y-8 animate-in fade-in duration-300">
-            {/* Hero / Quick Action Banner */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white/70 dark:bg-apple-darkcard/70 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-neutral-200/80 dark:border-neutral-800 shadow-apple">
-              <div className="space-y-1">
-                <div className="flex items-center space-x-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
-                    Serverless Pipeline Online
-                  </span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
-                  Event-Driven Image Optimization
+          <div className="space-y-6">
+            {/* Clean Section Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[#E5E7EB] dark:border-[#27272A]">
+              <div>
+                <h1 className="text-base font-semibold text-[#171717] dark:text-white tracking-tight">
+                  Image Processing Overview
                 </h1>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-xl">
-                  Originals are stored in Amazon S3 and automatically trigger Python 3.12 Lambdas to generate
-                  150px thumbnails, 500px medium, and 1200px responsive WebP formats.
+                <p className="text-xs text-[#737373]">
+                  Event-driven pipeline transforming raw S3 uploads into multi-resolution WebP tiers via AWS Lambda.
                 </p>
               </div>
 
-              <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-2">
                 <button
                   onClick={loadData}
                   disabled={isLoading}
-                  className="p-2.5 rounded-2xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 transition-colors"
-                  title="Refresh Data"
+                  className="p-1.5 rounded-md border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#121214] text-[#737373] hover:text-[#171717] dark:hover:text-white transition-colors"
+                  title="Refresh state"
                 >
-                  <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
                 </button>
 
                 <button
                   onClick={() => setCurrentTab('upload')}
-                  className="flex items-center space-x-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-apple-blue hover:bg-apple-blue-hover text-white shadow-md shadow-blue-500/25 transition-all"
+                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-subtle transition-colors"
                 >
-                  <UploadCloud className="w-4 h-4" />
-                  <span>Upload Images</span>
+                  <UploadCloud className="w-3.5 h-3.5" />
+                  <span>Upload images</span>
                 </button>
               </div>
             </div>
 
-            {/* Apple Metric Cards */}
+            {/* Structured Metric Grid */}
             <StatsCards stats={stats} />
 
-            {/* Visual Charts & Ingestions Table */}
+            {/* Analytics & Ingestion Table */}
             <ChartsSection
               stats={stats}
               recentImages={images}
@@ -209,22 +200,22 @@ export const App: React.FC = () => {
 
         {/* TAB 2: GALLERY */}
         {currentTab === 'gallery' && (
-          <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="flex items-center justify-between">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB] dark:border-[#27272A]">
               <div>
-                <h2 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
-                  Optimized Media Gallery
+                <h2 className="text-base font-semibold text-[#171717] dark:text-white tracking-tight">
+                  Media Repository
                 </h2>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-                  Browse and download multi-resolution WebP variants and original high-res assets.
+                <p className="text-xs text-[#737373]">
+                  Inspect and download multi-tier WebP variants (150px, 500px, 1200px) and original masters.
                 </p>
               </div>
               <button
                 onClick={() => setCurrentTab('upload')}
-                className="flex items-center space-x-1.5 px-4 py-2 rounded-2xl text-xs font-semibold bg-apple-blue text-white shadow-sm hover:bg-apple-blue-hover transition-all"
+                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors shadow-subtle"
               >
-                <UploadCloud className="w-4 h-4" />
-                <span>Upload New</span>
+                <UploadCloud className="w-3.5 h-3.5" />
+                <span>Upload new</span>
               </button>
             </div>
 
@@ -239,7 +230,7 @@ export const App: React.FC = () => {
 
         {/* TAB 3: UPLOAD */}
         {currentTab === 'upload' && (
-          <div className="animate-in fade-in duration-300 py-4">
+          <div className="py-2">
             <ImageUploader
               onUploadSuccess={handleUploadSuccess}
               onGoToGallery={() => setCurrentTab('gallery')}
@@ -249,14 +240,12 @@ export const App: React.FC = () => {
 
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-neutral-200/80 dark:border-neutral-800/80 py-6 text-center text-xs text-neutral-400 dark:text-neutral-500">
-        <p>
-          CloudOptix Serverless Image Processing System • React, TypeScript, Tailwind CSS, S3, Lambda & Python
-        </p>
+      {/* Subtle Footer */}
+      <footer className="border-t border-[#E5E7EB] dark:border-[#27272A] py-3.5 text-center text-[11px] text-[#737373]">
+        <span>CloudOptix Serverless Image Processing • Amazon S3, AWS Lambda (Python 3.12 / Pillow), Amazon DynamoDB</span>
       </footer>
 
-      {/* Interactive Modals */}
+      {/* Modals */}
       <ImageDetailModal
         image={selectedImage}
         onClose={() => setSelectedImage(null)}

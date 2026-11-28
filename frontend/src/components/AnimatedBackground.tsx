@@ -1,15 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  color: string;
-  alpha: number;
-}
-
+/**
+ * Clean, restrained developer-tool background.
+ * Provides a subtle geometric dot grid with an understated monochromatic ambient illumination.
+ * Free of random bouncing tags, rainbow blobs, or distracting animations.
+ */
 export const AnimatedBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -30,63 +25,45 @@ export const AnimatedBackground: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    // Particle nodes for serverless network
-    const particleCount = Math.min(38, Math.floor(width / 35));
-    const particles: Particle[] = [];
-    const colors = ['#0071E3', '#5E5CE6', '#34C759', '#64D2FF'];
+    let mouseX = width / 2;
+    let mouseY = height / 2;
 
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 2.5 + 1.5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: Math.random() * 0.4 + 0.3,
-      });
-    }
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+
+    const isDarkMode = () => document.documentElement.classList.contains('dark');
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw subtle connecting lines
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
+      const dark = isDarkMode();
+      const dotSpacing = 28;
+      const baseDotColor = dark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.05)';
+      const activeDotColor = dark ? 'rgba(59, 130, 246, 0.22)' : 'rgba(37, 99, 235, 0.18)';
+
+      for (let x = 0; x < width; x += dotSpacing) {
+        for (let y = 0; y < height; y += dotSpacing) {
+          const dx = mouseX - x;
+          const dy = mouseY - y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 130) {
-            const alpha = (1 - dist / 130) * 0.15;
-            ctx.strokeStyle = `rgba(0, 113, 227, ${alpha})`;
-            ctx.lineWidth = 1;
+          if (dist < 180) {
+            ctx.fillStyle = activeDotColor;
             ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
+            ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = baseDotColor;
+            ctx.beginPath();
+            ctx.arc(x, y, 0.8, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
       }
 
-      // Draw particle dots
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
-
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.globalAlpha = 1.0;
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -94,55 +71,16 @@ export const AnimatedBackground: React.FC = () => {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
-      {/* Dynamic Aurora Blur Blobs */}
-      <div className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-tr from-blue-500/20 to-cyan-400/15 blur-[120px] animate-pulse duration-[8000ms]" />
-      <div className="absolute -bottom-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/15 blur-[140px] animate-pulse duration-[10000ms]" />
-      <div className="absolute top-[40%] left-[25%] w-[40vw] h-[40vw] rounded-full bg-gradient-to-r from-emerald-500/10 to-blue-500/10 blur-[130px]" />
-
-      {/* Grid Pattern Overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-          backgroundSize: '36px 36px',
-        }}
-      />
-
-      {/* Canvas for Particle Network */}
+      {/* Subtle, restrained top ambient vignette */}
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-500/5 dark:bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-
-      {/* Floating Serverless Processing Badges */}
-      <div className="absolute top-16 left-[8%] hidden lg:flex items-center space-x-2 px-3 py-1.5 rounded-2xl bg-white/50 dark:bg-neutral-900/40 backdrop-blur-md border border-neutral-200/60 dark:border-neutral-800/60 shadow-lg animate-bounce duration-[6000ms]">
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-300">
-          s3://originals/photo.raw
-        </span>
-      </div>
-
-      <div className="absolute bottom-24 left-[12%] hidden lg:flex items-center space-x-2 px-3.5 py-1.5 rounded-2xl bg-white/50 dark:bg-neutral-900/40 backdrop-blur-md border border-neutral-200/60 dark:border-neutral-800/60 shadow-lg animate-bounce duration-[8000ms]">
-        <span className="text-[11px] font-mono font-semibold text-apple-blue">
-          λ Pillow 150×150 px WebP • 42ms
-        </span>
-      </div>
-
-      <div className="absolute top-28 right-[10%] hidden lg:flex items-center space-x-2 px-3.5 py-1.5 rounded-2xl bg-white/50 dark:bg-neutral-900/40 backdrop-blur-md border border-neutral-200/60 dark:border-neutral-800/60 shadow-lg animate-bounce duration-[7000ms]">
-        <span className="w-2 h-2 rounded-full bg-blue-500" />
-        <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-300">
-          SigV4 Presigned S3 PUT
-        </span>
-      </div>
-
-      <div className="absolute bottom-32 right-[8%] hidden lg:flex items-center space-x-2 px-3 py-1.5 rounded-2xl bg-white/50 dark:bg-neutral-900/40 backdrop-blur-md border border-neutral-200/60 dark:border-neutral-800/60 shadow-lg animate-bounce duration-[9000ms]">
-        <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-medium">
-          DynamoDB Status: COMPLETED (-82%)
-        </span>
-      </div>
     </div>
   );
 };

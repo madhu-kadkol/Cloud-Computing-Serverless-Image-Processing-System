@@ -17,149 +17,106 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-apple-darkcard w-full max-w-4xl max-h-[90vh] rounded-4xl border border-neutral-200/80 dark:border-neutral-800 shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-100">
+      <div className="bg-white dark:bg-[#121214] w-full max-w-3xl max-h-[90vh] rounded-xl border border-[#E5E7EB] dark:border-[#27272A] shadow-overlay flex flex-col overflow-hidden animate-in zoom-in-95 duration-100 text-xs">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-apple-blue flex items-center justify-center">
-              <Cpu className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-base text-neutral-900 dark:text-white">
-                Serverless System Architecture & Cloud Design
-              </h3>
-              <p className="text-xs text-neutral-400">
-                100% Serverless, Event-Driven AWS Architecture
-              </p>
-            </div>
+        <div className="px-5 py-3 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <Cpu className="w-4 h-4 text-[#2563EB]" />
+            <h3 className="font-semibold text-sm text-[#171717] dark:text-white">
+              Serverless Architecture & Event Flow
+            </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+            className="p-1 rounded text-[#737373] hover:text-[#171717] dark:hover:text-white"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Modal Scrollable Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-8 text-neutral-700 dark:text-neutral-300 text-xs sm:text-sm">
+        {/* Content */}
+        <div className="p-5 overflow-y-auto space-y-5 text-[#737373] dark:text-[#A1A1AA]">
           
-          {/* Visual Workflow Flowchart */}
-          <div className="p-5 rounded-3xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <h4 className="font-semibold text-neutral-900 dark:text-white flex items-center space-x-2">
-              <Zap className="w-4 h-4 text-apple-blue" />
-              <span>End-to-End Processing Flow</span>
+          {/* Step Sequence */}
+          <div className="space-y-2">
+            <h4 className="font-medium text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+              Event-Driven Pipeline Lifecycle
             </h4>
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700/80 space-y-1">
-                <span className="font-bold text-apple-blue font-mono">STEP 1</span>
-                <p className="font-semibold text-neutral-900 dark:text-white">Presigned URL</p>
-                <p className="text-neutral-500 text-[11px]">
-                  Client requests temporary SigV4 URL via <code>POST /upload-url</code>.
-                </p>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+              <div className="p-3 rounded border border-[#E5E7EB] dark:border-[#27272A] bg-[#F8F9FA] dark:bg-[#18181B] space-y-1">
+                <span className="font-mono text-[10px] text-[#2563EB] font-bold">01 / INGEST</span>
+                <p className="font-medium text-[#171717] dark:text-white text-xs">Presigned PUT</p>
+                <p className="text-[11px] text-[#737373]">Browser streams raw asset directly to S3 originals/.</p>
               </div>
 
-              <div className="p-3 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700/80 space-y-1">
-                <span className="font-bold text-indigo-500 font-mono">STEP 2</span>
-                <p className="font-semibold text-neutral-900 dark:text-white">Direct S3 Upload</p>
-                <p className="text-neutral-500 text-[11px]">
-                  Browser PUTs directly to <code>originals/&#123;id&#125;/photo.jpg</code>. No server proxy.
-                </p>
+              <div className="p-3 rounded border border-[#E5E7EB] dark:border-[#27272A] bg-[#F8F9FA] dark:bg-[#18181B] space-y-1">
+                <span className="font-mono text-[10px] text-[#4F46E5] font-bold">02 / TRIGGER</span>
+                <p className="font-medium text-[#171717] dark:text-white text-xs">S3 Notification</p>
+                <p className="text-[11px] text-[#737373]">ObjectCreated dispatches async event to Lambda.</p>
               </div>
 
-              <div className="p-3 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700/80 space-y-1">
-                <span className="font-bold text-purple-500 font-mono">STEP 3</span>
-                <p className="font-semibold text-neutral-900 dark:text-white">Lambda & Pillow</p>
-                <p className="text-neutral-500 text-[11px]">
-                  S3 triggers Python 3.12 Lambda. Resizes into 3 WebP sizes (150px, 500px, 1200px).
-                </p>
+              <div className="p-3 rounded border border-[#E5E7EB] dark:border-[#27272A] bg-[#F8F9FA] dark:bg-[#18181B] space-y-1">
+                <span className="font-mono text-[10px] text-[#16A34A] font-bold">03 / TRANSFORM</span>
+                <p className="font-medium text-[#171717] dark:text-white text-xs">Pillow Resizing</p>
+                <p className="text-[11px] text-[#737373]">Generates 150px, 500px, 1200px WebP outputs in memory.</p>
               </div>
 
-              <div className="p-3 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700/80 space-y-1">
-                <span className="font-bold text-emerald-500 font-mono">STEP 4</span>
-                <p className="font-semibold text-neutral-900 dark:text-white">DynamoDB Update</p>
-                <p className="text-neutral-500 text-[11px]">
-                  Saves optimized sizes, compression % and marks status <code>COMPLETED</code>.
-                </p>
+              <div className="p-3 rounded border border-[#E5E7EB] dark:border-[#27272A] bg-[#F8F9FA] dark:bg-[#18181B] space-y-1">
+                <span className="font-mono text-[10px] text-[#059669] font-bold">04 / PERSIST</span>
+                <p className="font-medium text-[#171717] dark:text-white text-xs">S3 & DynamoDB</p>
+                <p className="text-[11px] text-[#737373]">Uploads to processed/ and records COMPLETED status.</p>
               </div>
             </div>
           </div>
 
-          {/* Loop Prevention Safeguard */}
-          <div className="p-5 rounded-3xl bg-amber-500/10 border border-amber-500/20 text-neutral-800 dark:text-neutral-200 space-y-2">
-            <div className="flex items-center space-x-2 text-amber-700 dark:text-amber-400 font-semibold">
-              <ShieldCheck className="w-5 h-5" />
-              <span>Recursive Lambda Invocation Loop Prevention</span>
+          {/* Loop Prevention Rule */}
+          <div className="p-3.5 rounded border border-amber-500/20 bg-amber-500/5 text-xs space-y-1">
+            <div className="flex items-center space-x-1.5 text-amber-600 dark:text-amber-400 font-medium">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Infinite Lambda Invocation Loop Prevention</span>
             </div>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400">
-              When AWS Lambda writes processed images back to the same S3 bucket, a naive notification
-              rule would trigger another Lambda invocation, causing an infinite billing loop. This system prevents recursion using a two-tier guarantee:
+            <p className="text-[#737373] text-[11px]">
+              Notification rules are strictly bounded to the <code className="font-mono text-[#171717] dark:text-white">originals/</code> prefix. The Python Lambda function enforces a strict guard clause (<code className="font-mono">if not key.startswith("originals/"): return</code>) and writes outputs solely into <code className="font-mono">processed/</code> subfolders.
             </p>
-            <ul className="list-disc list-inside text-xs text-neutral-600 dark:text-neutral-400 space-y-1">
-              <li>
-                <strong>S3 Key Prefix Filter:</strong> The S3 event notification only fires on keys matching{' '}
-                <code className="text-neutral-900 dark:text-white font-mono">originals/</code>.
-              </li>
-              <li>
-                <strong>Strict In-Code Guard:</strong> The Python handler executes{' '}
-                <code className="text-neutral-900 dark:text-white font-mono">if not key.startswith("originals/"): return</code>.
-              </li>
-              <li>
-                <strong>Isolated Output Prefixes:</strong> Resized images are written exclusively to{' '}
-                <code className="text-neutral-900 dark:text-white font-mono">processed/thumbnails/</code>,{' '}
-                <code className="text-neutral-900 dark:text-white font-mono">processed/medium/</code>, and{' '}
-                <code className="text-neutral-900 dark:text-white font-mono">processed/large/</code>.
-              </li>
-            </ul>
           </div>
 
-          {/* S3 Storage Layout */}
-          <div className="space-y-3">
-            <h4 className="font-semibold text-neutral-900 dark:text-white flex items-center space-x-2">
-              <Layers className="w-4 h-4 text-apple-blue" />
-              <span>S3 Bucket Structure</span>
+          {/* S3 Tree */}
+          <div className="space-y-1.5">
+            <h4 className="font-medium text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+              S3 Storage Hierarchy
             </h4>
-            <div className="p-4 rounded-2xl bg-neutral-900 text-neutral-200 font-mono text-xs overflow-x-auto">
+            <div className="p-3 rounded border border-[#E5E7EB] dark:border-[#27272A] bg-[#18181B] text-[#EDEDED] font-mono text-[11px] overflow-x-auto">
               <pre>{`s3://cloudoptix-images-prod/
 ├── originals/
-│   └── {image_id}/
-│       └── photo.jpg               # Unaltered raw upload (up to 25MB)
+│   └── {image_id}/sample.jpg       # Raw master image
 └── processed/
-    ├── thumbnails/
-    │   └── {image_id}.webp         # 150 × 150 px, WebP quality=80
-    ├── medium/
-    │   └── {image_id}.webp         # max 500 × 500 px, WebP quality=82
-    └── large/
-        └── {image_id}.webp         # max 1200 × 1200 px, WebP quality=85`}</pre>
+    ├── thumbnails/{image_id}.webp  # 150 × 150 px (quality 80)
+    ├── medium/{image_id}.webp      # max 500 × 500 px (quality 82)
+    └── large/{image_id}.webp       # max 1200 × 1200 px (quality 85)`}</pre>
             </div>
           </div>
 
-          {/* Quick Deployment Guide */}
-          <div className="space-y-3">
-            <h4 className="font-semibold text-neutral-900 dark:text-white flex items-center space-x-2">
-              <Terminal className="w-4 h-4 text-apple-blue" />
-              <span>One-Click AWS SAM Deployment</span>
+          {/* SAM Deployment */}
+          <div className="space-y-1.5">
+            <h4 className="font-medium text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+              Deployment Command
             </h4>
-            <div className="p-4 rounded-2xl bg-neutral-900 text-neutral-200 font-mono text-xs space-y-2">
-              <p className="text-neutral-400"># 1. Build using container (packages Pillow C-extensions):</p>
-              <p className="text-emerald-400 font-semibold">cd infrastructure && sam build --use-container</p>
-              <p className="text-neutral-400"># 2. Deploy infrastructure to AWS:</p>
-              <p className="text-emerald-400 font-semibold">sam deploy --guided</p>
+            <div className="p-2.5 rounded border border-[#E5E7EB] dark:border-[#27272A] bg-[#18181B] text-[#EDEDED] font-mono text-[11px]">
+              <code>cd infrastructure && sam build --use-container && sam deploy --guided</code>
             </div>
           </div>
 
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-neutral-100 dark:border-neutral-800 flex justify-end">
+        <div className="px-5 py-3 border-t border-[#E5E7EB] dark:border-[#27272A] flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-semibold bg-apple-blue hover:bg-apple-blue-hover text-white transition-colors"
+            className="px-3 py-1.5 rounded text-xs font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] transition-colors"
           >
-            Got it
+            Dismiss
           </button>
         </div>
 

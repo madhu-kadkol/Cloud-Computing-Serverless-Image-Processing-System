@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import { DashboardStats, ImageItem } from '../types';
 import { formatBytes, getStatusBadge } from '../utils/formatters';
-import { ArrowDownRight, Layers, PieChart as PieIcon } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface ChartsSectionProps {
   stats: DashboardStats;
@@ -21,11 +21,11 @@ interface ChartsSectionProps {
 }
 
 const FORMAT_COLORS: Record<string, string> = {
-  JPEG: '#0071E3',
-  JPG: '#0071E3',
-  PNG: '#5E5CE6',
-  WEBP: '#34C759',
-  OTHER: '#FF9500',
+  JPEG: '#2563EB',
+  JPG: '#2563EB',
+  PNG: '#4F46E5',
+  WEBP: '#16A34A',
+  OTHER: '#71717A',
 };
 
 export const ChartsSection: React.FC<ChartsSectionProps> = ({
@@ -33,306 +33,308 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
   recentImages,
   onSelectImage,
 }) => {
-  // Data for Storage Comparison Bar Chart (in MB)
   const storageData = [
     {
-      name: 'Original Storage',
+      name: 'Original',
       bytes: stats.totalOriginalBytes,
       mb: parseFloat((stats.totalOriginalBytes / (1024 * 1024)).toFixed(2)),
-      fill: '#86868B',
+      fill: '#71717A',
     },
     {
-      name: 'Optimized (WebP)',
+      name: 'Optimized',
       bytes: stats.totalOptimizedBytes,
       mb: parseFloat((stats.totalOptimizedBytes / (1024 * 1024)).toFixed(2)),
-      fill: '#0071E3',
+      fill: '#2563EB',
     },
     {
-      name: 'Net Storage Saved',
+      name: 'Net Saved',
       bytes: stats.totalSavedBytes,
       mb: parseFloat((stats.totalSavedBytes / (1024 * 1024)).toFixed(2)),
-      fill: '#34C759',
+      fill: '#16A34A',
     },
   ];
 
   const pieData = stats.formatDistribution.map((item) => ({
     name: item.format,
     value: item.count,
-    color: FORMAT_COLORS[item.format.toUpperCase()] || '#AF52DE',
+    color: FORMAT_COLORS[item.format.toUpperCase()] || '#71717A',
   }));
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="space-y-6">
       
-      {/* Chart 1: Storage Optimization Statistics (Bar Chart) */}
-      <div className="lg:col-span-7 bg-white dark:bg-apple-darkcard p-6 rounded-3xl border border-neutral-200/80 dark:border-neutral-800 shadow-apple flex flex-col justify-between">
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center space-x-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-apple-blue" />
-              <h3 className="font-semibold text-base text-neutral-900 dark:text-white">
-                Storage Optimization Analysis
+      {/* Visual Analytics Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        {/* Panel 1: Storage Optimization */}
+        <div className="lg:col-span-7 bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] rounded-lg p-5 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <h3 className="font-medium text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+                Storage Allocation & Compression
               </h3>
+              <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                {stats.overallSavingsPercent}% reduction
+              </span>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/40">
-              {stats.overallSavingsPercent}% Overall Reduction
-            </span>
-          </div>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-6">
-            Direct comparison of uploaded raw payloads vs optimized multi-resolution WebP outputs.
-          </p>
-
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={storageData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                <XAxis
-                  dataKey="name"
-                  stroke="#8E8E93"
-                  fontSize={12}
-                  tickLine={false}
-                  axisLine={{ stroke: '#E5E5EA' }}
-                />
-                <YAxis
-                  stroke="#8E8E93"
-                  fontSize={11}
-                  tickLine={false}
-                  axisLine={false}
-                  unit=" MB"
-                />
-                <Tooltip
-                  cursor={{ fill: 'rgba(0, 113, 227, 0.05)' }}
-                  content={({ active, payload }) => {
-                    if (active && payload && payload.length) {
-                      const data = payload[0].payload;
-                      return (
-                        <div className="bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md p-3 rounded-2xl shadow-xl border border-neutral-200 dark:border-neutral-700 text-xs">
-                          <p className="font-semibold text-neutral-900 dark:text-white mb-1">
-                            {data.name}
-                          </p>
-                          <p className="text-neutral-600 dark:text-neutral-300">
-                            Size: <span className="font-mono font-medium">{formatBytes(data.bytes)}</span>
-                          </p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                <Bar dataKey="mb" radius={[8, 8, 0, 0]}>
-                  {storageData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* Footnote stat summary */}
-        <div className="grid grid-cols-3 gap-2 pt-4 mt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-center">
-          <div>
-            <p className="text-[11px] text-neutral-400 uppercase tracking-wider">Raw Ingested</p>
-            <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
-              {formatBytes(stats.totalOriginalBytes)}
+            <p className="text-xs text-[#737373] mb-4">
+              Raw bytes ingested into S3 compared against generated multi-tier WebP outputs.
             </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-neutral-400 uppercase tracking-wider">WebP Final</p>
-            <p className="text-sm font-semibold text-apple-blue">
-              {formatBytes(stats.totalOptimizedBytes)}
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-neutral-400 uppercase tracking-wider">Bandwidth Saved</p>
-            <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-              {formatBytes(stats.totalSavedBytes)}
-            </p>
-          </div>
-        </div>
-      </div>
 
-      {/* Chart 2: Format Distribution (Pie/Donut Chart) */}
-      <div className="lg:col-span-5 bg-white dark:bg-apple-darkcard p-6 rounded-3xl border border-neutral-200/80 dark:border-neutral-800 shadow-apple flex flex-col justify-between">
-        <div>
-          <div className="flex items-center space-x-2 mb-2">
-            <PieIcon className="w-4 h-4 text-purple-500" />
-            <h3 className="font-semibold text-base text-neutral-900 dark:text-white">
-              Format Distribution
-            </h3>
-          </div>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4">
-            Input file format breakdown automatically normalized into WebP.
-          </p>
-
-          <div className="h-48 w-full flex items-center justify-center">
-            {pieData.length > 0 ? (
+            <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
+                <BarChart data={storageData} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
+                  <XAxis
+                    dataKey="name"
+                    stroke="#A1A1AA"
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={{ stroke: '#E5E7EB' }}
+                  />
+                  <YAxis
+                    stroke="#A1A1AA"
+                    fontSize={10}
+                    tickLine={false}
+                    axisLine={false}
+                    unit=" MB"
+                  />
                   <Tooltip
+                    cursor={{ fill: 'rgba(0, 0, 0, 0.03)' }}
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
-                        const data = payload[0];
+                        const data = payload[0].payload;
                         return (
-                          <div className="bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md px-3 py-2 rounded-xl shadow-lg border border-neutral-200 dark:border-neutral-700 text-xs">
-                            <span className="font-semibold text-neutral-900 dark:text-white">
-                              {data.name}:
-                            </span>{' '}
-                            {data.value} images
+                          <div className="bg-white dark:bg-[#18181B] p-2.5 rounded border border-[#E5E7EB] dark:border-[#27272A] shadow-panel text-xs">
+                            <p className="font-medium text-[#171717] dark:text-white">
+                              {data.name}
+                            </p>
+                            <p className="text-[#737373] text-[11px] font-mono mt-0.5">
+                              {formatBytes(data.bytes)} ({data.mb} MB)
+                            </p>
                           </div>
                         );
                       }
                       return null;
                     }}
                   />
-                  <Pie
-                    data={pieData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={50}
-                    outerRadius={75}
-                    paddingAngle={4}
-                    dataKey="value"
-                  >
-                    {pieData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
+                  <Bar dataKey="mb" radius={[3, 3, 0, 0]} barSize={42}>
+                    {storageData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.fill} />
                     ))}
-                  </Pie>
-                </PieChart>
+                  </Bar>
+                </BarChart>
               </ResponsiveContainer>
-            ) : (
-              <div className="text-neutral-400 text-xs">No image uploads recorded yet</div>
-            )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#E5E7EB] dark:border-[#27272A] text-xs">
+            <div>
+              <p className="text-[10px] text-[#737373] uppercase">Raw Ingest</p>
+              <p className="font-mono text-xs font-medium text-[#171717] dark:text-[#EDEDED]">
+                {formatBytes(stats.totalOriginalBytes)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] text-[#737373] uppercase">Optimized WebP</p>
+              <p className="font-mono text-xs font-medium text-[#2563EB]">
+                {formatBytes(stats.totalOptimizedBytes)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] text-[#737373] uppercase">Bandwidth Saved</p>
+              <p className="font-mono text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                {formatBytes(stats.totalSavedBytes)}
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Legend */}
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-3 border-t border-neutral-100 dark:border-neutral-800/80">
-          {pieData.map((item) => (
-            <div key={item.name} className="flex items-center space-x-1.5 text-xs">
-              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-              <span className="text-neutral-600 dark:text-neutral-300 font-medium">{item.name}</span>
-              <span className="text-neutral-400 font-mono">({item.value})</span>
+        {/* Panel 2: Format Breakdown */}
+        <div className="lg:col-span-5 bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] rounded-lg p-5 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <h3 className="font-medium text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+                Source Format Distribution
+              </h3>
+              <span className="text-xs text-[#737373] font-mono">
+                {stats.totalImages} uploads
+              </span>
             </div>
-          ))}
+            <p className="text-xs text-[#737373] mb-3">
+              Normalized into responsive WebP tiers upon S3 ingestion.
+            </p>
+
+            <div className="h-44 w-full flex items-center justify-center">
+              {pieData.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Tooltip
+                      content={({ active, payload }) => {
+                        if (active && payload && payload.length) {
+                          const data = payload[0];
+                          return (
+                            <div className="bg-white dark:bg-[#18181B] px-2.5 py-1.5 rounded border border-[#E5E7EB] dark:border-[#27272A] shadow-panel text-xs">
+                              <span className="font-medium text-[#171717] dark:text-white">
+                                {data.name}:
+                              </span>{' '}
+                              <span className="font-mono">{data.value} images</span>
+                            </div>
+                          );
+                        }
+                        return null;
+                      }}
+                    />
+                    <Pie
+                      data={pieData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={46}
+                      outerRadius={68}
+                      paddingAngle={3}
+                      dataKey="value"
+                    >
+                      {pieData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="text-[#737373] text-xs">No records available</div>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-3 border-t border-[#E5E7EB] dark:border-[#27272A] text-xs">
+            {pieData.map((item) => (
+              <div key={item.name} className="flex items-center space-x-1.5 text-[11px]">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
+                <span className="text-[#737373]">{item.name}</span>
+                <span className="font-mono font-medium text-[#171717] dark:text-white">{item.value}</span>
+              </div>
+            ))}
+          </div>
         </div>
+
       </div>
 
-      {/* Row: Recent Uploads Activity Table */}
-      <div className="lg:col-span-12 bg-white dark:bg-apple-darkcard p-6 rounded-3xl border border-neutral-200/80 dark:border-neutral-800 shadow-apple">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h3 className="font-semibold text-base text-neutral-900 dark:text-white">
-              Recent Serverless Pipeline Ingestions
-            </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              Live status of event-driven S3 to Lambda processing lifecycle.
-            </p>
-          </div>
-          <span className="text-xs text-neutral-400">Auto-refreshed</span>
+      {/* Activity Table */}
+      <div className="bg-white dark:bg-[#121214] border border-[#E5E7EB] dark:border-[#27272A] rounded-lg shadow-subtle overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
+          <h3 className="font-medium text-xs text-[#171717] dark:text-white uppercase tracking-wider">
+            Recent Pipeline Ingestions
+          </h3>
+          <span className="text-[11px] text-[#737373]">
+            S3 Event-Driven Activity
+          </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-neutral-100 dark:border-neutral-800 text-neutral-400 uppercase font-medium">
-                <th className="pb-3 pl-1">Image / Key</th>
-                <th className="pb-3">Input Format</th>
-                <th className="pb-3">Raw Size</th>
-                <th className="pb-3">Compressed Size</th>
-                <th className="pb-3">Savings</th>
-                <th className="pb-3">Latency</th>
-                <th className="pb-3">Status</th>
-                <th className="pb-3 pr-1 text-right">Actions</th>
+              <tr className="border-b border-[#E5E7EB] dark:border-[#27272A] text-[#737373] text-[11px] font-medium bg-[#F8F9FA] dark:bg-[#161619]">
+                <th className="py-2.5 px-4 font-medium">Asset</th>
+                <th className="py-2.5 px-3 font-medium">Format</th>
+                <th className="py-2.5 px-3 font-medium">Raw size</th>
+                <th className="py-2.5 px-3 font-medium">Compressed</th>
+                <th className="py-2.5 px-3 font-medium">Savings</th>
+                <th className="py-2.5 px-3 font-medium">Latency</th>
+                <th className="py-2.5 px-3 font-medium">Status</th>
+                <th className="py-2.5 px-4 font-medium text-right">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60">
-              {recentImages.slice(0, 5).map((img) => {
-                const badge = getStatusBadge(img.status);
-                const largeVariant = img.versions?.large;
-                const thumbUrl = img.versions?.thumbnail?.url || img.originalUrl;
+            <tbody className="divide-y divide-[#E5E7EB] dark:divide-[#27272A]/70">
+              {recentImages.length > 0 ? (
+                recentImages.slice(0, 6).map((img) => {
+                  const badge = getStatusBadge(img.status);
+                  const largeVariant = img.versions?.large;
+                  const thumbUrl = img.versions?.thumbnail?.url || img.originalUrl;
 
-                return (
-                  <tr
-                    key={img.id}
-                    className="hover:bg-neutral-50/80 dark:hover:bg-neutral-800/40 transition-colors group cursor-pointer"
-                    onClick={() => onSelectImage(img)}
-                  >
-                    <td className="py-3 pl-1">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-9 h-9 rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex-shrink-0">
-                          {thumbUrl ? (
-                            <img
-                              src={thumbUrl}
-                              alt={img.filename}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-neutral-400">
-                              <Layers className="w-4 h-4" />
-                            </div>
-                          )}
+                  return (
+                    <tr
+                      key={img.id}
+                      onClick={() => onSelectImage(img)}
+                      className="hover:bg-[#F8F9FA] dark:hover:bg-[#18181B] transition-colors cursor-pointer group"
+                    >
+                      <td className="py-2.5 px-4">
+                        <div className="flex items-center space-x-2.5">
+                          <div className="w-7 h-7 rounded border border-[#E5E7EB] dark:border-[#27272A] overflow-hidden bg-neutral-100 dark:bg-neutral-800 flex-shrink-0">
+                            {thumbUrl && (
+                              <img
+                                src={thumbUrl}
+                                alt={img.filename}
+                                className="w-full h-full object-cover"
+                              />
+                            )}
+                          </div>
+                          <div className="truncate max-w-[200px]">
+                            <p className="font-medium text-[#171717] dark:text-white truncate">
+                              {img.filename}
+                            </p>
+                            <p className="text-[10px] text-[#737373] font-mono truncate">
+                              {img.id}
+                            </p>
+                          </div>
                         </div>
-                        <div className="truncate max-w-[200px]">
-                          <p className="font-medium text-neutral-900 dark:text-white truncate">
-                            {img.filename}
-                          </p>
-                          <p className="text-[11px] text-neutral-400 font-mono truncate">
-                            {img.id}
-                          </p>
-                        </div>
-                      </div>
-                    </td>
+                      </td>
 
-                    <td className="py-3 font-mono font-medium text-neutral-600 dark:text-neutral-300">
-                      {img.originalFormat || 'JPEG'}
-                    </td>
+                      <td className="py-2.5 px-3 font-mono text-[11px] text-[#737373]">
+                        {img.originalFormat || 'JPEG'}
+                      </td>
 
-                    <td className="py-3 font-mono text-neutral-600 dark:text-neutral-400">
-                      {formatBytes(img.originalSize)}
-                    </td>
+                      <td className="py-2.5 px-3 font-mono text-[11px] text-[#737373]">
+                        {formatBytes(img.originalSize)}
+                      </td>
 
-                    <td className="py-3 font-mono text-apple-blue font-medium">
-                      {largeVariant ? formatBytes(largeVariant.size) : '—'}
-                    </td>
+                      <td className="py-2.5 px-3 font-mono text-[11px] text-[#2563EB] font-medium">
+                        {largeVariant ? formatBytes(largeVariant.size) : '—'}
+                      </td>
 
-                    <td className="py-3">
-                      {img.status === 'COMPLETED' ? (
-                        <span className="inline-flex items-center space-x-0.5 text-emerald-600 dark:text-emerald-400 font-semibold font-mono">
-                          <ArrowDownRight className="w-3 h-3" />
-                          <span>{img.savingsPercent}%</span>
+                      <td className="py-2.5 px-3 font-mono text-[11px]">
+                        {img.status === 'COMPLETED' ? (
+                          <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                            -{img.savingsPercent}%
+                          </span>
+                        ) : (
+                          <span className="text-[#737373]">—</span>
+                        )}
+                      </td>
+
+                      <td className="py-2.5 px-3 font-mono text-[11px] text-[#737373]">
+                        {img.processingTimeMs ? `${img.processingTimeMs}ms` : '—'}
+                      </td>
+
+                      <td className="py-2.5 px-3">
+                        <span
+                          className={`inline-flex items-center space-x-1.5 px-2 py-0.5 rounded text-[10px] font-medium border ${badge.bg} ${badge.text} ${badge.border}`}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
+                          <span>{badge.label}</span>
                         </span>
-                      ) : (
-                        <span className="text-neutral-400">—</span>
-                      )}
-                    </td>
+                      </td>
 
-                    <td className="py-3 font-mono text-neutral-500">
-                      {img.processingTimeMs ? `${img.processingTimeMs} ms` : '—'}
-                    </td>
-
-                    <td className="py-3">
-                      <span
-                        className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${badge.bg} ${badge.text} ${badge.border}`}
-                      >
-                        <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
-                        <span>{badge.label}</span>
-                      </span>
-                    </td>
-
-                    <td className="py-3 pr-1 text-right">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectImage(img);
-                        }}
-                        className="px-2.5 py-1 text-[11px] font-medium rounded-lg text-apple-blue hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors"
-                      >
-                        View Details
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
+                      <td className="py-2.5 px-4 text-right">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectImage(img);
+                          }}
+                          className="inline-flex items-center text-[11px] text-[#2563EB] hover:underline"
+                        >
+                          <span>Inspect</span>
+                          <ArrowUpRight className="w-3 h-3 ml-0.5" />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan={8} className="py-8 text-center text-xs text-[#737373]">
+                    No images ingested yet. Upload an image to start processing.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

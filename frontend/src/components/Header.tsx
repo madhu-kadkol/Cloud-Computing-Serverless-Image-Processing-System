@@ -51,141 +51,125 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-apple-dark/80 border-b border-neutral-200/80 dark:border-neutral-800/80 transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+    <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-md border-b border-[#E5E7EB] dark:border-[#27272A] transition-colors duration-150">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-14">
           
-          {/* Logo & Brand */}
-          <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-apple-blue to-blue-400 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-              <Layers className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="font-semibold text-lg tracking-tight text-neutral-900 dark:text-white">
-                  CloudOptix
-                </span>
-                <span className="text-[11px] font-medium tracking-wide uppercase px-2 py-0.5 rounded-full bg-blue-50 text-apple-blue dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
-                  Serverless
-                </span>
+          {/* Left: Brand and Workspace Info */}
+          <div className="flex items-center space-x-6">
+            <div className="flex items-center space-x-2.5">
+              <div className="h-6 w-6 rounded-md bg-[#171717] dark:bg-white text-white dark:text-[#171717] flex items-center justify-center font-bold text-xs shadow-subtle">
+                <Layers className="h-3.5 w-3.5" />
               </div>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 hidden sm:block">
-                Event-Driven S3 & Lambda Image Pipeline
-              </p>
+              <span className="font-semibold text-sm tracking-tight text-[#171717] dark:text-white">
+                CloudOptix
+              </span>
             </div>
+
+            {/* Navigation Tabs (Linear / Vercel style tabs) */}
+            <nav className="flex items-center space-x-1">
+              <button
+                onClick={() => onTabChange('dashboard')}
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  currentTab === 'dashboard'
+                    ? 'text-[#171717] dark:text-white bg-neutral-100 dark:bg-[#1E1E22]'
+                    : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-[#151518]'
+                }`}
+              >
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span>Dashboard</span>
+              </button>
+
+              <button
+                onClick={() => onTabChange('gallery')}
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  currentTab === 'gallery'
+                    ? 'text-[#171717] dark:text-white bg-neutral-100 dark:bg-[#1E1E22]'
+                    : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-[#151518]'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span>Gallery</span>
+              </button>
+
+              <button
+                onClick={() => onTabChange('upload')}
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  currentTab === 'upload'
+                    ? 'text-white bg-[#2563EB]'
+                    : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-[#151518]'
+                }`}
+              >
+                <UploadCloud className="w-3.5 h-3.5" />
+                <span>Upload</span>
+              </button>
+            </nav>
           </div>
 
-          {/* Navigation Tabs (Apple Segmented Control) */}
-          <nav className="flex items-center bg-neutral-100/90 dark:bg-neutral-800/80 p-1 rounded-2xl border border-neutral-200/50 dark:border-neutral-700/50">
-            <button
-              onClick={() => onTabChange('dashboard')}
-              className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
-                currentTab === 'dashboard'
-                  ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-sm'
-                  : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              <BarChart3 className="w-4 h-4" />
-              <span>Dashboard</span>
-            </button>
-
-            <button
-              onClick={() => onTabChange('gallery')}
-              className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
-                currentTab === 'gallery'
-                  ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-sm'
-                  : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              <LayoutGrid className="w-4 h-4" />
-              <span>Gallery</span>
-            </button>
-
-            <button
-              onClick={() => onTabChange('upload')}
-              className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
-                currentTab === 'upload'
-                  ? 'bg-apple-blue text-white shadow-sm shadow-blue-500/20'
-                  : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-              }`}
-            >
-              <UploadCloud className="w-4 h-4" />
-              <span>Upload</span>
-            </button>
-          </nav>
-
-          {/* Controls & User Profile */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            {/* AWS Architecture Info Button */}
+          {/* Right: Controls & User Profile */}
+          <div className="flex items-center space-x-2">
+            {/* Architecture Spec Button */}
             <button
               onClick={onOpenArchitecture}
-              title="View AWS Serverless Architecture"
-              className="hidden lg:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 transition-colors border border-neutral-200 dark:border-neutral-700"
+              title="View Architecture Specification"
+              className="hidden md:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors border border-transparent hover:border-[#E5E7EB] dark:hover:border-[#27272A]"
             >
-              <Cpu className="w-3.5 h-3.5 text-apple-blue" />
+              <Cpu className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Architecture</span>
             </button>
 
-            {/* Cloud Mode Badge / Toggle */}
+            {/* Cloud Environment Indicator */}
             <button
               onClick={onOpenAwsConfig}
-              className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all border ${
+              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
                 awsConfig.mode === 'live'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                  : 'bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700'
+                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
+                  : 'bg-neutral-100 dark:bg-[#18181B] text-[#737373] dark:text-[#A1A1AA] border-[#E5E7EB] dark:border-[#27272A]'
               }`}
-              title="Click to configure AWS connection"
+              title="AWS Runtime Configuration"
             >
-              <span className={`w-2 h-2 rounded-full ${awsConfig.mode === 'live' ? 'bg-emerald-500 animate-pulse' : 'bg-blue-500'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${awsConfig.mode === 'live' ? 'bg-emerald-500 animate-pulse' : 'bg-blue-500'}`} />
               <span className="capitalize">{awsConfig.mode === 'live' ? 'AWS Live' : 'Simulator'}</span>
               <Settings2 className="w-3 h-3 opacity-60 ml-0.5" />
             </button>
 
-            {/* Theme Toggle Button */}
+            {/* Theme Toggle */}
             <button
               onClick={onToggleTheme}
               aria-label="Toggle Theme"
-              className="p-2 rounded-xl text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="p-1.5 rounded-md text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-neutral-600" />}
+              {isDark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
 
-            {/* User Profile & Menu */}
+            {/* User Profile */}
             {user && (
-              <div className="relative" ref={userMenuRef}>
+              <div className="relative pl-1" ref={userMenuRef}>
                 <button
                   onClick={() => setIsUserMenuOpen((prev) => !prev)}
-                  className="flex items-center space-x-2 pl-2 pr-2.5 py-1 rounded-2xl bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-200/80 dark:hover:bg-neutral-700/80 border border-neutral-200/60 dark:border-neutral-700/60 transition-colors"
+                  className="flex items-center space-x-2 p-1 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                 >
-                  <div className="w-7 h-7 rounded-xl overflow-hidden bg-apple-blue flex items-center justify-center text-white text-xs font-bold shadow-sm">
+                  <div className="w-6 h-6 rounded-md overflow-hidden bg-[#2563EB] text-white flex items-center justify-center text-[10px] font-bold">
                     {user.avatar ? (
                       <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
                     ) : (
                       <span>{user.name.charAt(0)}</span>
                     )}
                   </div>
-                  <div className="hidden sm:block text-left">
-                    <p className="text-xs font-medium text-neutral-900 dark:text-white leading-tight truncate max-w-[100px]">
-                      {user.name.split(' ')[0]}
-                    </p>
-                    <p className="text-[10px] text-neutral-400 leading-tight">
-                      {user.role === 'Cloud Architect' ? 'Architect' : user.role === 'DevOps Engineer' ? 'DevOps' : 'Guest'}
-                    </p>
-                  </div>
-                  <ChevronDown className="w-3 h-3 text-neutral-400" />
+                  <ChevronDown className="w-3 h-3 text-[#737373]" />
                 </button>
 
                 {/* Dropdown Menu */}
                 {isUserMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-apple-darkcard rounded-3xl border border-neutral-200/80 dark:border-neutral-800 shadow-xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                    <div className="px-3 py-2 border-b border-neutral-100 dark:border-neutral-800">
-                      <p className="font-semibold text-xs text-neutral-900 dark:text-white truncate">
+                  <div className="absolute right-0 mt-1.5 w-52 bg-white dark:bg-[#121214] rounded-lg border border-[#E5E7EB] dark:border-[#27272A] shadow-overlay p-1.5 z-50 text-xs animate-in fade-in duration-100">
+                    <div className="px-2.5 py-2 border-b border-[#E5E7EB] dark:border-[#27272A]">
+                      <p className="font-medium text-[#171717] dark:text-white truncate">
                         {user.name}
                       </p>
-                      <p className="text-[11px] text-neutral-400 truncate">
+                      <p className="text-[11px] text-[#737373] truncate">
                         {user.email}
                       </p>
-                      <div className="mt-1.5 inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-50 text-apple-blue dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
+                      <div className="mt-1.5 inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                         <Shield className="w-2.5 h-2.5" />
                         <span>{user.role}</span>
                       </div>
@@ -197,10 +181,10 @@ export const Header: React.FC<HeaderProps> = ({
                           setIsUserMenuOpen(false);
                           onOpenArchitecture();
                         }}
-                        className="w-full flex items-center space-x-2 px-3 py-2 text-xs rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-left transition-colors"
+                        className="w-full flex items-center space-x-2 px-2.5 py-1.5 rounded text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 text-left transition-colors"
                       >
-                        <Cpu className="w-3.5 h-3.5 text-apple-blue" />
-                        <span>View Architecture</span>
+                        <Cpu className="w-3.5 h-3.5 text-[#2563EB]" />
+                        <span>Architecture blueprint</span>
                       </button>
 
                       <button
@@ -208,23 +192,23 @@ export const Header: React.FC<HeaderProps> = ({
                           setIsUserMenuOpen(false);
                           onOpenAwsConfig();
                         }}
-                        className="w-full flex items-center space-x-2 px-3 py-2 text-xs rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-left transition-colors"
+                        className="w-full flex items-center space-x-2 px-2.5 py-1.5 rounded text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 text-left transition-colors"
                       >
-                        <Settings2 className="w-3.5 h-3.5 text-neutral-400" />
-                        <span>Cloud Settings</span>
+                        <Settings2 className="w-3.5 h-3.5" />
+                        <span>Runtime settings</span>
                       </button>
                     </div>
 
-                    <div className="pt-1 border-t border-neutral-100 dark:border-neutral-800">
+                    <div className="pt-1 border-t border-[#E5E7EB] dark:border-[#27272A]">
                       <button
                         onClick={() => {
                           setIsUserMenuOpen(false);
                           onLogout();
                         }}
-                        className="w-full flex items-center space-x-2 px-3 py-2 text-xs rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-left font-medium transition-colors"
+                        className="w-full flex items-center space-x-2 px-2.5 py-1.5 rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 text-left font-medium transition-colors"
                       >
                         <LogOut className="w-3.5 h-3.5" />
-                        <span>Sign Out</span>
+                        <span>Sign out</span>
                       </button>
                     </div>
                   </div>
