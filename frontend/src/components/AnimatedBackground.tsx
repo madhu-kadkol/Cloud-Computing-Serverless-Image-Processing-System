@@ -1,12 +1,67 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Snowfall from 'react-snowfall';
 
 /**
  * Premium Apple visionOS / macOS inspired frosted ambient background.
- * Provides subtle diffused light gradients and an interactive fine grid that
- * softly refracts through frosted glass surfaces.
+ * Provides subtle diffused light gradients, interactive dot grid, and a
+ * calming, lightweight falling snow layer that refracts through Liquid Glass surfaces.
  */
 export const AnimatedBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  // Theme detection to match snowflake luminescence to light / dark Liquid Glass
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof document !== 'undefined') {
+      return document.documentElement.classList.contains('dark');
+    }
+    return false;
+  });
+
+  // Accessibility: Respect user's reduced motion preference
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    return false;
+  });
+
+  // Responsive particle density: 25 on mobile, 42 on tablet / desktop
+  const [particleCount, setParticleCount] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth < 768 ? 25 : 42;
+    }
+    return 35;
+  });
+
+  useEffect(() => {
+    // Listen for theme changes on html element
+    const observer = new MutationObserver(() => {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    // Listen for prefers-reduced-motion changes
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
+    motionQuery.addEventListener?.('change', handleMotionChange);
+
+    // Responsive window resize for canvas and snow count
+    const handleWindowResize = () => {
+      setParticleCount(window.innerWidth < 768 ? 25 : 42);
+    };
+    window.addEventListener('resize', handleWindowResize);
+
+    return () => {
+      observer.disconnect();
+      motionQuery.removeEventListener?.('change', handleMotionChange);
+      window.removeEventListener('resize', handleWindowResize);
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -76,6 +131,11 @@ export const AnimatedBackground: React.FC = () => {
     };
   }, []);
 
+  // Subtle crystalline snow color tailored for light vs dark liquid glass
+  const snowColor = isDark
+    ? 'rgba(255, 255, 255, 0.65)'
+    : 'rgba(165, 185, 215, 0.55)';
+
   return (
     <div className="fixed inset-0 pointer-events-none select-none z-0 overflow-hidden">
       {/* Subtle neutral Liquid Glass ambient lighting with gentle cool-gray variations */}
@@ -83,8 +143,29 @@ export const AnimatedBackground: React.FC = () => {
       <div className="absolute top-[25%] -right-[15%] w-[50vw] h-[50vw] rounded-full bg-neutral-200/25 dark:bg-neutral-900/15 blur-[150px] pointer-events-none" />
       <div className="absolute -bottom-[20%] left-[15%] w-[55vw] h-[55vw] rounded-full bg-slate-100/30 dark:bg-slate-900/10 blur-[150px] pointer-events-none" />
 
-      {/* Grid Canvas */}
+      {/* Interactive Dot Grid Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-80" />
+
+      {/* Fixed Falling Snow Layer behind all UI content */}
+      {!prefersReducedMotion && (
+        <Snowfall
+          color={snowColor}
+          snowflakeCount={particleCount}
+          radius={[0.6, 2.2]}
+          speed={[0.4, 1.4]}
+          wind={[-0.4, 0.6]}
+          changeFrequency={180}
+          enable3DRotation={true}
+          style={{
+            position: 'fixed',
+            width: '100vw',
+            height: '100vh',
+            zIndex: 1,
+            pointerEvents: 'none',
+            filter: 'blur(0.35px)',
+          }}
+        />
+      )}
     </div>
   );
 };
