@@ -1,4 +1,5 @@
 @import './styles/animated-button.css';
+@import './styles/theme-toggle.css';
 
 @tailwind base;
 @tailwind components;

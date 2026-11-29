@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AnimatedBackground } from './AnimatedBackground';
 import { AnimatedButton } from './AnimatedButton';
+import { ThemeToggle } from './ThemeToggle';
 import { AuthUser } from '../types';
 import {
   loginWithEmail,
@@ -107,14 +108,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           </div>
         </div>
 
-        <AnimatedButton
-          variant="ghost"
-          size="sm"
-          ariaLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          onClick={onToggleTheme}
-          icon={isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
-        />
+        <div className="flex items-center">
+          <ThemeToggle
+            isDark={isDark}
+            onToggle={onToggleTheme}
+            size="md"
+          />
+        </div>
       </header>
 
       {/* Center Auth Card */}

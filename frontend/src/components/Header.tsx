@@ -13,6 +13,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { AuthUser, AwsConfig, ViewTab } from '../types';
+import { ThemeToggle } from './ThemeToggle';
 
 interface HeaderProps {
   currentTab: ViewTab;
@@ -133,14 +134,14 @@ export const Header: React.FC<HeaderProps> = ({
               <Settings2 className="w-3 h-3 opacity-60 ml-0.5" />
             </button>
 
-            {/* Theme Toggle */}
-            <button
-              onClick={onToggleTheme}
-              aria-label="Toggle Theme"
-              className="p-1.5 rounded-md text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-            >
-              {isDark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
-            </button>
+            {/* Day / Night Pilot Bear Theme Toggle */}
+            <div className="flex items-center px-0.5">
+              <ThemeToggle
+                isDark={isDark}
+                onToggle={onToggleTheme}
+                size="xs"
+              />
+            </div>
 
             {/* User Profile */}
             {user && (

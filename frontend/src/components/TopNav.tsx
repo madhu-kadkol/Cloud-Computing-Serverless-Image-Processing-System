@@ -19,6 +19,7 @@ import {
 import { AuthUser, AwsConfig, ViewTab } from '../types';
 import { DEMO_USERS } from '../services/auth';
 import { AnimatedButton } from './AnimatedButton';
+import { ThemeToggle } from './ThemeToggle';
 
 interface TopNavProps {
   currentTab: ViewTab;
@@ -160,21 +161,14 @@ export const TopNav: React.FC<TopNavProps> = ({
             icon={<RefreshCw className="w-4 h-4" strokeWidth={1.75} />}
           />
 
-          {/* Theme Toggle */}
-          <AnimatedButton
-            variant="ghost"
-            size="sm"
-            ariaLabel={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            onClick={onToggleTheme}
-            icon={
-              isDark ? (
-                <Sun className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-700" strokeWidth={1.75} />
-              )
-            }
-          />
+          {/* Day / Night Pilot Bear Theme Toggle */}
+          <div className="flex items-center px-1">
+            <ThemeToggle
+              isDark={isDark}
+              onToggle={onToggleTheme}
+              size="sm"
+            />
+          </div>
 
           {/* Divider */}
           <div className="h-5 w-px bg-black/[0.08] dark:bg-white/[0.08]" />
