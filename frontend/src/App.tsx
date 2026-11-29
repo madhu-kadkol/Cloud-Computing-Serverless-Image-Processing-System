@@ -222,7 +222,7 @@ export const App: React.FC = () => {
                   <AnimatedButton
                     variant="primary"
                     size="md"
-                    icon={<CloudUpload className="w-4 h-4" strokeWidth={1.75} />}
+                    icon={<CloudUpload className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />}
                     onClick={() => setCurrentTab('upload')}
                   >
                     Upload Images
@@ -257,7 +257,7 @@ export const App: React.FC = () => {
                 <AnimatedButton
                   variant="primary"
                   size="md"
-                  icon={<CloudUpload className="w-4 h-4" strokeWidth={1.75} />}
+                  icon={<CloudUpload className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />}
                   onClick={() => setCurrentTab('upload')}
                 >
                   Upload New

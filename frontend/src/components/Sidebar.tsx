@@ -83,23 +83,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
         } glass-floating lg:rounded-2xl border-r lg:border border-white/80 dark:border-white/[0.1] shadow-floating`}
       >
         {/* Brand & Logo Header */}
-        <div className="h-16 px-5 flex items-center justify-between border-b border-black/[0.05] dark:border-white/[0.06]">
+        <div
+          className={`h-16 flex items-center border-b border-black/[0.05] dark:border-white/[0.06] ${
+            isCollapsed ? 'justify-center px-0' : 'justify-between px-4'
+          }`}
+        >
           <div className="flex items-center space-x-3 overflow-hidden">
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="relative flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm cursor-pointer"
+              className="relative flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm cursor-pointer flex items-center justify-center"
             >
               <div className="w-full h-full rounded-[11px] bg-white dark:bg-[#12131A] flex items-center justify-center">
-                <Layers className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" strokeWidth={1.75} />
+                <Layers className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA] flex-shrink-0" strokeWidth={1.75} />
               </div>
             </motion.div>
             {!isCollapsed && (
-              <div className="flex flex-col min-w-0">
-                <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
+              <div className="flex flex-col min-w-0 justify-center">
+                <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white leading-tight truncate">
                   CloudOptix
                 </span>
-                <span className="text-[10px] text-[#737373] dark:text-[#A1A1AA] tracking-wider uppercase font-mono">
+                <span className="text-[10px] text-[#737373] dark:text-[#A1A1AA] tracking-wider uppercase font-mono leading-tight">
                   Serverless Studio
                 </span>
               </div>
@@ -113,12 +117,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ariaLabel={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={onToggleCollapse}
-            className="hidden lg:flex"
+            className={`hidden lg:inline-flex ${isCollapsed ? 'hidden' : ''}`}
             icon={
               isCollapsed ? (
-                <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
+                <ChevronRight className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />
               ) : (
-                <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
+                <ChevronLeft className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />
               )
             }
           />
@@ -155,10 +159,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <motion.div
                     whileHover={{ scale: 1.08 }}
                     transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="flex-shrink-0"
+                    className="flex-shrink-0 w-5 h-5 flex items-center justify-center"
                   >
                     <Icon
-                      className={`w-4 h-4 transition-colors duration-200 ${
+                      className={`w-[18px] h-[18px] flex-shrink-0 block transition-colors duration-200 ${
                         isActive
                           ? 'text-[#2563EB] dark:text-blue-400 drop-shadow-sm'
                           : 'text-[#737373] dark:text-[#A1A1AA] group-hover:text-[#171717] dark:group-hover:text-white'
@@ -168,7 +172,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </motion.div>
 
                   {!isCollapsed && (
-                    <span className="flex-1 text-left truncate">{item.label}</span>
+                    <span className="flex-1 text-left truncate leading-none">{item.label}</span>
                   )}
                   {!isCollapsed && item.badge && !isActive && (
                     <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/15">
@@ -205,10 +209,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <motion.div
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="flex-shrink-0"
+                className="flex-shrink-0 w-5 h-5 flex items-center justify-center"
               >
                 <Workflow
-                  className="w-4 h-4 text-indigo-500 dark:text-indigo-400 transition-colors"
+                  className="w-[18px] h-[18px] text-indigo-500 dark:text-indigo-400 transition-colors flex-shrink-0 block"
                   strokeWidth={1.75}
                 />
               </motion.div>
@@ -236,10 +240,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <motion.div
                 whileHover={{ rotate: 20 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="flex-shrink-0"
+                className="flex-shrink-0 w-5 h-5 flex items-center justify-center"
               >
                 <Settings2
-                  className="w-4 h-4 text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white transition-colors"
+                  className="w-[18px] h-[18px] text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white transition-colors flex-shrink-0 block"
                   strokeWidth={1.75}
                 />
               </motion.div>

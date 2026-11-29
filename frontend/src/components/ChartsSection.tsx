@@ -90,7 +90,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center space-x-2">
-                <Database className="w-4 h-4 text-[#2563EB]" strokeWidth={1.75} />
+                <Database className="w-4 h-4 text-[#2563EB] flex-shrink-0" strokeWidth={1.75} />
                 <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
                   Storage Allocation & Savings
                 </h3>
@@ -224,7 +224,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
       <div className="glass-panel rounded-2xl overflow-hidden">
         <div className="px-5 sm:px-6 py-4 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <RefreshCw className="w-4 h-4 text-emerald-500" strokeWidth={1.75} />
+            <RefreshCw className="w-4 h-4 text-emerald-500 flex-shrink-0" strokeWidth={1.75} />
             <h3 className="font-display font-semibold text-xs text-[#171717] dark:text-white uppercase tracking-wider">
               Recent Ingestion Stream
             </h3>
@@ -314,7 +314,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
                       <td className="px-5 py-3.5 text-right whitespace-nowrap">
                         <span className="inline-flex items-center space-x-1 text-xs text-[#2563EB] hover:text-[#1D4ED8] font-medium">
                           <span>View</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.75} />
                         </span>
                       </td>
                     </tr>

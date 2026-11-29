@@ -24,6 +24,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.animated-glass-btn svg {
+  flex-shrink: 0;
+  display: block;
+}
+
 /* Minimum 44px touch target on mobile devices */
 @media (max-width: 640px) {
   .animated-glass-btn {

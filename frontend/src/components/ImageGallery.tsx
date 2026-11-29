@@ -68,8 +68,8 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
         
         {/* Status Segmented Control with ListFilter Icon */}
         <div className="flex items-center space-x-2">
-          <div className="hidden sm:flex items-center text-[#737373] dark:text-[#A1A1AA] pl-1">
-            <ListFilter className="w-4 h-4" strokeWidth={1.75} />
+          <div className="hidden sm:flex items-center text-[#737373] dark:text-[#A1A1AA] pl-1 flex-shrink-0">
+            <ListFilter className="w-[18px] h-[18px] flex-shrink-0" strokeWidth={1.75} />
           </div>
           <div className="inline-flex p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] text-xs space-x-1">
             {(['ALL', 'COMPLETED', 'PROCESSING', 'FAILED'] as const).map((st) => {
@@ -100,9 +100,9 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
         {/* Search & Sort Controls */}
         <div className="flex items-center space-x-2">
           {/* Search Box */}
-          <div className="relative flex-1 sm:w-56 group">
+          <div className="relative flex-1 sm:w-56 group flex items-center">
             <Search
-              className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA] group-focus-within:text-[#2563EB] transition-colors"
+              className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA] group-focus-within:text-[#2563EB] transition-colors flex-shrink-0 pointer-events-none"
               strokeWidth={1.75}
             />
             <input
@@ -110,12 +110,12 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
               placeholder="Filter by name or ID..."
               value={localSearch}
               onChange={(e) => setLocalSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] text-[#171717] dark:text-white placeholder-[#A1A1AA] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+              className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] text-[#171717] dark:text-white placeholder-[#A1A1AA] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
             />
           </div>
 
           {/* Sort Select */}
-          <div className="relative">
+          <div className="relative flex items-center">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -126,7 +126,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
               <option value="size">File size</option>
               <option value="savings">Compression savings</option>
             </select>
-            <ArrowUpDown className="w-3 h-3 absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none" strokeWidth={1.75} />
+            <ArrowUpDown className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none flex-shrink-0" strokeWidth={1.75} />
           </div>
         </div>
 

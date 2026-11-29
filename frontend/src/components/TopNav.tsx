@@ -14,6 +14,7 @@ import {
   UserRound,
   Bell,
   ShieldCheck,
+  Layers,
 } from 'lucide-react';
 import { AuthUser, AwsConfig, ViewTab } from '../types';
 import { DEMO_USERS } from '../services/auth';
@@ -95,13 +96,20 @@ export const TopNav: React.FC<TopNavProps> = ({
             className="lg:hidden"
           />
 
-          {/* Breadcrumb Navigation */}
+          {/* Breadcrumb Navigation with CloudOptix Logo */}
           <div className="flex items-center space-x-2 text-xs">
-            <span className="font-display font-semibold text-xs text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white transition-colors cursor-default hidden sm:inline">
-              CloudOptix
-            </span>
-            <span className="text-[#A1A1AA] dark:text-[#52525B] hidden sm:inline">/</span>
-            <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate">
+            <div className="flex items-center space-x-1.5 cursor-default">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-xs flex-shrink-0 flex items-center justify-center">
+                <div className="w-full h-full rounded-[7px] bg-white dark:bg-[#12131A] flex items-center justify-center">
+                  <Layers className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA] flex-shrink-0" strokeWidth={1.75} />
+                </div>
+              </div>
+              <span className="font-display font-semibold text-xs text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white transition-colors hidden sm:inline leading-none">
+                CloudOptix
+              </span>
+            </div>
+            <span className="text-[#A1A1AA] dark:text-[#52525B]">/</span>
+            <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white truncate leading-none">
               {section}
             </span>
           </div>
@@ -109,9 +117,9 @@ export const TopNav: React.FC<TopNavProps> = ({
 
         {/* Center: Search Box with Focus Micro-Interaction */}
         <div className="flex-1 max-w-md hidden md:block">
-          <div className="group relative">
+          <div className="group relative flex items-center">
             <Search
-              className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA] group-focus-within:text-[#2563EB] dark:group-focus-within:text-blue-400 transition-colors duration-200"
+              className="w-[18px] h-[18px] absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] dark:text-[#A1A1AA] group-focus-within:text-[#2563EB] dark:group-focus-within:text-blue-400 transition-colors duration-200 flex-shrink-0 pointer-events-none"
               strokeWidth={1.75}
             />
             <input
@@ -134,10 +142,10 @@ export const TopNav: React.FC<TopNavProps> = ({
           <motion.div
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
-            className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors relative cursor-pointer"
+            className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors relative cursor-pointer flex items-center justify-center flex-shrink-0"
             title="Pipeline Event Stream: Online"
           >
-            <Bell className="w-4 h-4" strokeWidth={1.75} />
+            <Bell className="w-[18px] h-[18px] flex-shrink-0" strokeWidth={1.75} />
             <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500" />
           </motion.div>
 
@@ -215,8 +223,8 @@ export const TopNav: React.FC<TopNavProps> = ({
                     }}
                     className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group"
                   >
-                    <Workflow className="w-3.5 h-3.5 text-indigo-500 group-hover:scale-105 transition-transform" strokeWidth={1.75} />
-                    <span>Architecture Graph</span>
+                    <Workflow className="w-4 h-4 text-indigo-500 group-hover:scale-105 transition-transform flex-shrink-0" strokeWidth={1.75} />
+                    <span className="truncate">Architecture Graph</span>
                   </button>
 
                   <button
@@ -226,10 +234,10 @@ export const TopNav: React.FC<TopNavProps> = ({
                     }}
                     className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group"
                   >
-                    <motion.div whileHover={{ rotate: 20 }} transition={{ duration: 0.2 }}>
-                      <Settings2 className="w-3.5 h-3.5 text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white" strokeWidth={1.75} />
+                    <motion.div whileHover={{ rotate: 20 }} transition={{ duration: 0.2 }} className="flex-shrink-0">
+                      <Settings2 className="w-4 h-4 text-[#737373] group-hover:text-[#171717] dark:group-hover:text-white flex-shrink-0" strokeWidth={1.75} />
                     </motion.div>
-                    <span>Pipeline Settings</span>
+                    <span className="truncate">Pipeline Settings</span>
                   </button>
                 </div>
 

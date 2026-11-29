@@ -85,7 +85,7 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
               }`}
             >
               <div className="flex items-center space-x-1.5 font-semibold text-xs text-[#171717] dark:text-white">
-                <Zap className="w-3.5 h-3.5 text-blue-500" />
+                <Zap className="w-4 h-4 text-blue-500 flex-shrink-0" strokeWidth={1.75} />
                 <span>Simulator</span>
               </div>
               <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA] mt-1">
@@ -103,7 +103,7 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
               }`}
             >
               <div className="flex items-center space-x-1.5 font-semibold text-xs text-[#171717] dark:text-white">
-                <Database className="w-3.5 h-3.5 text-emerald-500" strokeWidth={1.75} />
+                <Database className="w-4 h-4 text-emerald-500 flex-shrink-0" strokeWidth={1.75} />
                 <span>Live AWS</span>
               </div>
               <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA] mt-1">

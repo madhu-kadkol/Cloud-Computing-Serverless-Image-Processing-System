@@ -223,9 +223,9 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
             animate={dragActive ? { scale: [1, 1.15, 0.95, 1], y: -4 } : { y: 0 }}
             whileHover={{ y: -3 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#2563EB]/15 to-[#60A5FA]/20 dark:from-blue-600/20 dark:to-indigo-500/20 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shadow-subtle border border-[#2563EB]/20"
+            className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#2563EB]/15 to-[#60A5FA]/20 dark:from-blue-600/20 dark:to-indigo-500/20 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shadow-subtle border border-[#2563EB]/20 flex-shrink-0"
           >
-            <CloudUpload className="w-7 h-7" strokeWidth={1.75} />
+            <CloudUpload className="w-7 h-7 flex-shrink-0" strokeWidth={1.75} />
           </motion.div>
 
           <div>
@@ -375,14 +375,14 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
 
                   {item.status === 'uploading' && (
                     <div className="flex items-center space-x-1.5 text-xs text-[#2563EB] dark:text-blue-400">
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin flex-shrink-0" strokeWidth={1.75} />
                       <span className="font-mono text-[11px]">{item.progress}% S3</span>
                     </div>
                   )}
 
                   {item.status === 'processing' && (
                     <div className="flex items-center space-x-1.5 text-xs text-amber-600 dark:text-amber-400">
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin flex-shrink-0" strokeWidth={1.75} />
                       <span className="font-mono text-[11px]">Lambda Pillow</span>
                     </div>
                   )}
@@ -394,14 +394,14 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                       transition={{ duration: 0.2, ease: 'easeOut' }}
                       className="flex items-center space-x-1 text-xs text-emerald-600 dark:text-emerald-400"
                     >
-                      <CircleCheck className="w-4 h-4 text-emerald-500" strokeWidth={1.75} />
+                      <CircleCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" strokeWidth={1.75} />
                       <span className="font-medium text-[11px]">WebP Ready</span>
                     </motion.div>
                   )}
 
                   {item.status === 'error' && (
                     <div className="flex items-center space-x-1 text-xs text-red-600 dark:text-red-400">
-                      <CircleAlert className="w-4 h-4" strokeWidth={1.75} />
+                      <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />
                       <span className="font-medium text-[11px]">Failed</span>
                     </div>
                   )}

@@ -97,14 +97,14 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
         {/* Header */}
         <div className="px-6 py-4 border-b border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center">
-              <Workflow className="w-4 h-4" strokeWidth={1.75} />
+            <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center flex-shrink-0">
+              <Workflow className="w-[18px] h-[18px] flex-shrink-0" strokeWidth={1.75} />
             </div>
             <div>
-              <h3 className="font-display font-semibold text-sm text-[#171717] dark:text-white">
+              <h3 className="font-display font-semibold text-sm text-[#171717] dark:text-white leading-none">
                 Serverless Architecture & Event Flow
               </h3>
-              <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">
+              <p className="text-[11px] text-[#737373] dark:text-[#A1A1AA] mt-1 leading-none">
                 Full event-driven pipeline diagram from ingestion to persistence
               </p>
             </div>
@@ -146,7 +146,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
                     </div>
 
                     <div className="flex items-center space-x-2">
-                      <Icon className={`w-4 h-4 ${node.color}`} />
+                      <Icon className={`w-[18px] h-[18px] ${node.color} flex-shrink-0`} strokeWidth={1.75} />
                       <p className="font-semibold text-xs text-[#171717] dark:text-white truncate">
                         {node.title}
                       </p>

@@ -38,7 +38,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 }) => {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState<string>('sarah.connor@cloudoptix.io');
-  const [password, setPassword] = useState<string>('••••••••••••');
+  const [password, setPassword] = useState<string>('Cyberdyne1984!');
   const [name, setName] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -92,17 +92,19 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       {/* Top Header */}
       <header className="relative z-10 max-w-5xl w-full mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#60A5FA] p-[1px] shadow-sm flex-shrink-0 flex items-center justify-center">
             <div className="w-full h-full rounded-[11px] bg-white dark:bg-[#12131A] flex items-center justify-center">
-              <Layers className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
+              <Layers className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] flex-shrink-0" strokeWidth={1.75} />
             </div>
           </div>
-          <span className="font-semibold text-sm tracking-tight text-[#171717] dark:text-white">
-            CloudOptix
-          </span>
-          <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA] border-l border-black/[0.08] dark:border-white/[0.08] pl-2.5">
-            Serverless Studio
-          </span>
+          <div className="flex items-center space-x-2.5">
+            <span className="font-display font-semibold text-sm tracking-tight text-[#171717] dark:text-white leading-none">
+              CloudOptix
+            </span>
+            <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA] border-l border-black/[0.08] dark:border-white/[0.08] pl-2.5 leading-none">
+              Serverless Studio
+            </span>
+          </div>
         </div>
 
         <AnimatedButton
@@ -144,8 +146,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 <label className="text-[10px] font-semibold text-[#A1A1AA] uppercase tracking-wider block mb-1">
                   Full Name
                 </label>
-                <div className="relative">
-                  <UserRound className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]" strokeWidth={1.75} />
+                <div className="relative flex items-center">
+                  <UserRound className="w-[18px] h-[18px] absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none flex-shrink-0" strokeWidth={1.75} />
                   <input
                     type="text"
                     required
@@ -162,8 +164,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <label className="text-[10px] font-semibold text-[#A1A1AA] uppercase tracking-wider block mb-1">
                 Work Email
               </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]" />
+              <div className="relative flex items-center">
+                <Mail className="w-[18px] h-[18px] absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none flex-shrink-0" strokeWidth={1.75} />
                 <input
                   type="email"
                   required
@@ -179,22 +181,32 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <label className="text-[10px] font-semibold text-[#A1A1AA] uppercase tracking-wider block mb-1">
                 Password
               </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]" />
+              <div className="relative flex items-center">
+                <Lock className="w-[18px] h-[18px] absolute left-3 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none flex-shrink-0" strokeWidth={1.75} />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
-                  placeholder="••••••••••••"
+                  placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-9 pr-10 py-2 rounded-xl text-xs bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] text-[#171717] dark:text-white placeholder-[#A1A1AA] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737373] hover:text-[#171717] dark:hover:text-white"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setShowPassword((prev) => !prev);
+                  }}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#2563EB] flex items-center justify-center flex-shrink-0 cursor-pointer"
                 >
-                  {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  {showPassword ? (
+                    <EyeOff className="w-[18px] h-[18px] flex-shrink-0" strokeWidth={1.75} />
+                  ) : (
+                    <Eye className="w-[18px] h-[18px] flex-shrink-0" strokeWidth={1.75} />
+                  )}
                 </button>
               </div>
             </div>
