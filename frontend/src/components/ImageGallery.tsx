@@ -13,6 +13,7 @@ import {
 import { ImageItem } from '../types';
 import { formatBytes, formatDate, getStatusBadge } from '../utils/formatters';
 import { triggerDownload } from '../services/api';
+import { AnimatedButton } from './AnimatedButton';
 
 interface ImageGalleryProps {
   images: ImageItem[];
@@ -70,26 +71,27 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
           <div className="hidden sm:flex items-center text-[#737373] dark:text-[#A1A1AA] pl-1">
             <ListFilter className="w-4 h-4" strokeWidth={1.75} />
           </div>
-          <div className="inline-flex p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] text-xs">
+          <div className="inline-flex p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] text-xs space-x-1">
             {(['ALL', 'COMPLETED', 'PROCESSING', 'FAILED'] as const).map((st) => {
               const count =
                 st === 'ALL'
                   ? images.length
                   : images.filter((i) => i.status === st || (st === 'PROCESSING' && i.status === 'PENDING')).length;
 
+              const isCurrent = statusFilter === st;
+
               return (
-                <button
+                <AnimatedButton
                   key={st}
+                  variant={isCurrent ? 'primary' : 'ghost'}
+                  size="sm"
+                  staggerLetters={false}
                   onClick={() => setStatusFilter(st)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 flex items-center space-x-1.5 ${
-                    statusFilter === st
-                      ? 'bg-white dark:bg-white/[0.1] text-[#171717] dark:text-white shadow-sm border border-black/[0.04] dark:border-white/[0.08]'
-                      : 'text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
-                  }`}
+                  className="!py-1 !px-2.5 !rounded-lg"
                 >
                   <span>{st === 'ALL' ? 'All' : st.charAt(0) + st.slice(1).toLowerCase()}</span>
-                  <span className="text-[10px] opacity-70 font-mono">({count})</span>
-                </button>
+                  <span className="text-[10px] opacity-75 font-mono ml-1">({count})</span>
+                </AnimatedButton>
               );
             })}
           </div>
@@ -183,52 +185,46 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                   )}
 
                   {/* Hover Overlay Action Bar with motion micro-interactions */}
-                  <div className="absolute inset-0 bg-black/35 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center space-x-2">
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.94 }}
-                      transition={{ duration: 0.15 }}
+                  <div className="absolute inset-0 bg-black/35 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center space-x-2 z-10">
+                    <AnimatedButton
+                      variant="secondary"
+                      size="sm"
+                      ariaLabel="Inspect variants"
+                      title="Inspect variants"
                       onClick={(e) => {
                         e.stopPropagation();
                         onSelectImage(image);
                       }}
-                      className="p-2 rounded-xl bg-white/90 text-[#171717] hover:bg-white shadow-sm transition-all"
-                      title="Inspect variants"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
-                    </motion.button>
+                      icon={<Maximize2 className="w-3.5 h-3.5" strokeWidth={1.75} />}
+                    />
 
                     {image.versions?.large?.url && (
-                      <motion.button
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ y: 2, scale: 0.94 }}
-                        transition={{ duration: 0.15 }}
+                      <AnimatedButton
+                        variant="secondary"
+                        size="sm"
+                        ariaLabel="Download Large WebP"
+                        title="Download Large WebP"
                         onClick={(e) => {
                           e.stopPropagation();
                           triggerDownload(image.versions!.large!.url, `${image.filename}-large.webp`);
                         }}
-                        className="p-2 rounded-xl bg-white/90 text-[#171717] hover:bg-white shadow-sm transition-all"
-                        title="Download Large WebP"
-                      >
-                        <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
-                      </motion.button>
+                        icon={<Download className="w-3.5 h-3.5" strokeWidth={1.75} />}
+                      />
                     )}
 
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      transition={{ duration: 0.15 }}
+                    <AnimatedButton
+                      variant="destructive"
+                      size="sm"
+                      ariaLabel="Delete asset"
+                      title="Delete asset"
                       onClick={(e) => {
                         e.stopPropagation();
                         if (confirm(`Delete ${image.filename}?`)) {
                           onDeleteImage(image.id);
                         }
                       }}
-                      className="p-2 rounded-xl bg-white/90 text-red-600 hover:bg-white shadow-sm transition-all"
-                      title="Delete asset"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
-                    </motion.button>
+                      icon={<Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />}
+                    />
                   </div>
                 </div>
 

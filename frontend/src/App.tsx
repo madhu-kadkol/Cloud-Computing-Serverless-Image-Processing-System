@@ -22,6 +22,7 @@ import { ImageDetailModal } from './components/ImageDetailModal';
 import { AwsConfigModal } from './components/AwsConfigModal';
 import { ArchitectureModal } from './components/ArchitectureModal';
 import { LoginPage } from './components/LoginPage';
+import { AnimatedButton } from './components/AnimatedButton';
 
 export const App: React.FC = () => {
   // Authentication State: always starts on login page when loaded on localhost
@@ -218,15 +219,14 @@ export const App: React.FC = () => {
                 </div>
 
                 <div className="flex items-center space-x-2.5">
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                  <AnimatedButton
+                    variant="primary"
+                    size="md"
+                    icon={<CloudUpload className="w-4 h-4" strokeWidth={1.75} />}
                     onClick={() => setCurrentTab('upload')}
-                    className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-all duration-150 hover:shadow-glass-hover"
                   >
-                    <CloudUpload className="w-4 h-4" strokeWidth={1.75} />
-                    <span>Upload Images</span>
-                  </motion.button>
+                    Upload Images
+                  </AnimatedButton>
                 </div>
               </div>
 
@@ -254,15 +254,14 @@ export const App: React.FC = () => {
                     Multi-resolution WebP tiers (150px, 500px, 1200px) and immutable original masters.
                   </p>
                 </div>
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <AnimatedButton
+                  variant="primary"
+                  size="md"
+                  icon={<CloudUpload className="w-4 h-4" strokeWidth={1.75} />}
                   onClick={() => setCurrentTab('upload')}
-                  className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-sm"
                 >
-                  <CloudUpload className="w-4 h-4" strokeWidth={1.75} />
-                  <span>Upload New</span>
-                </motion.button>
+                  Upload New
+                </AnimatedButton>
               </div>
 
               <ImageGallery

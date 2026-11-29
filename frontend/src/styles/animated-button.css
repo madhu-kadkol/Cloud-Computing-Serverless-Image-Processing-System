@@ -1,0 +1,376 @@
+/* ==========================================================================
+   Animated Liquid Glass Button System
+   Unified design system for CloudOptix interactive elements.
+   Scoped exclusively to .animated-glass-btn to avoid global style pollution.
+   ========================================================================== */
+
+.animated-glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  user-select: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Minimum 44px touch target on mobile devices */
+@media (max-width: 640px) {
+  .animated-glass-btn {
+    min-height: 40px;
+  }
+}
+
+/* Focus Indicator for Keyboard Accessibility */
+.animated-glass-btn:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* Glass Light Sweep Reflection */
+.animated-glass-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 70%,
+    transparent 100%
+  );
+  transition: left 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.animated-glass-btn:hover:not(:disabled)::before {
+  left: 130%;
+}
+
+/* Active State Tactile Feedback */
+.animated-glass-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Disabled State */
+.animated-glass-btn:disabled,
+.animated-glass-btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Variants
+   -------------------------------------------------------------------------- */
+
+/* PRIMARY: High-impact VisionOS Glowing Liquid Glass */
+.animated-glass-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 4px 14px -2px rgba(37, 99, 235, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.15);
+}
+
+.animated-glass-btn--primary:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 24px -2px rgba(37, 99, 235, 0.45),
+    0 0 14px 0 rgba(96, 165, 250, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+}
+
+/* SECONDARY: Frosted Translucent Liquid Glass */
+.animated-glass-btn--secondary {
+  color: #171717;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 3px 12px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .animated-glass-btn--secondary {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 4px 16px -2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.animated-glass-btn--secondary:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow:
+    0 6px 20px -2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 0 #ffffff;
+}
+
+.dark .animated-glass-btn--secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow:
+    0 6px 20px -2px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+/* DESTRUCTIVE: Rose & Ruby Glowing Liquid Glass */
+.animated-glass-btn--destructive {
+  color: #DC2626;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 3px 10px -2px rgba(220, 38, 38, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+}
+
+.dark .animated-glass-btn--destructive {
+  color: #F87171;
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow:
+    0 3px 12px -2px rgba(220, 38, 38, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.animated-glass-btn--destructive:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  background: rgba(220, 38, 38, 0.16);
+  border-color: rgba(220, 38, 38, 0.45);
+  box-shadow:
+    0 6px 20px -2px rgba(220, 38, 38, 0.25),
+    0 0 12px 0 rgba(220, 38, 38, 0.2);
+}
+
+.dark .animated-glass-btn--destructive:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.25);
+  border-color: rgba(248, 113, 113, 0.5);
+  box-shadow:
+    0 6px 20px -2px rgba(220, 38, 38, 0.4),
+    0 0 14px 0 rgba(239, 68, 68, 0.25);
+}
+
+/* GHOST: Clean Translucent Minimal */
+.animated-glass-btn--ghost {
+  color: #737373;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.dark .animated-glass-btn--ghost {
+  color: #A1A1AA;
+}
+
+.animated-glass-btn--ghost:hover:not(:disabled) {
+  color: #171717;
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.04);
+}
+
+.dark .animated-glass-btn--ghost:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ICON-ONLY: Square Compact Touch Targets */
+.animated-glass-btn--icon-only {
+  padding: 0;
+  border-radius: 0.75rem;
+  aspect-ratio: 1 / 1;
+}
+
+/* --------------------------------------------------------------------------
+   Sizes
+   -------------------------------------------------------------------------- */
+
+.animated-glass-btn--sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 0.625rem;
+}
+
+.animated-glass-btn--sm.animated-glass-btn--icon-only {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+}
+
+.animated-glass-btn--md {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  border-radius: 0.75rem;
+}
+
+.animated-glass-btn--md.animated-glass-btn--icon-only {
+  width: 2.375rem;
+  height: 2.375rem;
+  min-width: 2.375rem;
+}
+
+.animated-glass-btn--lg {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  border-radius: 0.875rem;
+}
+
+.animated-glass-btn--lg.animated-glass-btn--icon-only {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Animated Letters & Typography
+   -------------------------------------------------------------------------- */
+
+.animated-btn-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.animated-btn-letter {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+              color 0.24s ease,
+              text-shadow 0.24s ease;
+  transition-delay: calc(var(--i, 0) * 0.018s);
+}
+
+.animated-glass-btn:hover:not(:disabled) .animated-btn-letter {
+  transform: translateY(-1.5px);
+}
+
+.animated-glass-btn--primary:hover:not(:disabled) .animated-btn-letter {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   Sparkle Micro-Interactions
+   -------------------------------------------------------------------------- */
+
+.animated-btn-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.animated-btn-sparkle-1 {
+  top: 22%;
+  left: 12%;
+  box-shadow: 0 0 6px #ffffff, 0 0 10px rgba(96, 165, 250, 0.8);
+}
+
+.animated-btn-sparkle-2 {
+  bottom: 22%;
+  right: 12%;
+  box-shadow: 0 0 6px #ffffff, 0 0 10px rgba(192, 132, 252, 0.8);
+}
+
+.animated-glass-btn:hover:not(:disabled) .animated-btn-sparkle-1 {
+  animation: sparkle-flicker 1.4s infinite ease-in-out;
+}
+
+.animated-glass-btn:hover:not(:disabled) .animated-btn-sparkle-2 {
+  animation: sparkle-flicker 1.4s infinite ease-in-out 0.45s;
+}
+
+@keyframes sparkle-flicker {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.3) rotate(180deg);
+    opacity: 0.95;
+  }
+  90%, 100% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Loading State Animation
+   -------------------------------------------------------------------------- */
+
+.animated-glass-btn.is-loading {
+  cursor: wait;
+}
+
+.animated-glass-btn.is-loading .animated-btn-letter {
+  background: linear-gradient(
+    90deg,
+    currentColor 0%,
+    rgba(255, 255, 255, 0.9) 35%,
+    rgba(96, 165, 250, 1) 50%,
+    rgba(255, 255, 255, 0.9) 65%,
+    currentColor 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer-flow 1.8s linear infinite;
+}
+
+@keyframes text-shimmer-flow {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-glass-btn,
+  .animated-glass-btn::before,
+  .animated-btn-letter,
+  .animated-btn-sparkle {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

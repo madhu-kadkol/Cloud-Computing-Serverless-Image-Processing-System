@@ -13,6 +13,7 @@ import {
 import { UploadQueueItem, ImageItem } from '../types';
 import { formatBytes } from '../utils/formatters';
 import { uploadImage } from '../services/api';
+import { AnimatedButton } from './AnimatedButton';
 
 interface ImageUploaderProps {
   onUploadSuccess: (item: ImageItem) => void;
@@ -281,48 +282,38 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
 
             <div className="flex items-center space-x-2">
               {hasPending && (
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <AnimatedButton
+                  variant="primary"
+                  size="sm"
+                  loading={isProcessingQueue}
+                  loadingLabel="Processing..."
                   onClick={handleStartAll}
-                  disabled={isProcessingQueue}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors flex items-center space-x-1.5 disabled:opacity-60"
+                  icon={<Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />}
                 >
-                  {isProcessingQueue ? (
-                    <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
-                      <span>Processing...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
-                      <span>Start Pipeline</span>
-                    </>
-                  )}
-                </motion.button>
+                  Start Pipeline
+                </AnimatedButton>
               )}
 
               {completedCount > 0 && (
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <AnimatedButton
+                  variant="secondary"
+                  size="sm"
                   onClick={onGoToGallery}
-                  className="px-3 py-1.5 rounded-xl text-xs font-medium text-[#2563EB] dark:text-blue-400 hover:bg-blue-500/10 transition-colors flex items-center space-x-1"
+                  icon={<ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />}
+                  iconPosition="right"
                 >
-                  <span>Open Gallery</span>
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </motion.button>
+                  Open Gallery
+                </AnimatedButton>
               )}
 
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
-                onClick={clearQueue}
-                className="p-1.5 rounded-xl text-[#737373] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors"
+              <AnimatedButton
+                variant="ghost"
+                size="sm"
+                ariaLabel="Clear queue"
                 title="Clear queue"
-              >
-                <Trash2 className="w-4 h-4" strokeWidth={1.75} />
-              </motion.button>
+                onClick={clearQueue}
+                icon={<Trash2 className="w-4 h-4 text-red-500" strokeWidth={1.75} />}
+              />
             </div>
           </div>
 
@@ -373,14 +364,13 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                 {/* Right Status & Action */}
                 <div className="flex items-center space-x-3 flex-shrink-0">
                   {item.status === 'queued' && (
-                    <motion.button
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.95 }}
+                    <AnimatedButton
+                      variant="secondary"
+                      size="sm"
                       onClick={() => uploadSingleItem(item)}
-                      className="px-2.5 py-1 rounded-lg text-xs font-medium text-[#2563EB] dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 transition-colors"
                     >
                       Process
-                    </motion.button>
+                    </AnimatedButton>
                   )}
 
                   {item.status === 'uploading' && (
@@ -416,14 +406,14 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                     </div>
                   )}
 
-                  <motion.button
-                    whileHover={{ scale: 1.15 }}
-                    whileTap={{ scale: 0.88 }}
+                  <AnimatedButton
+                    variant="ghost"
+                    size="sm"
+                    ariaLabel="Remove item"
+                    title="Remove item"
                     onClick={() => removeItem(item.id)}
-                    className="p-1 rounded-lg text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
-                  >
-                    <X className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  </motion.button>
+                    icon={<X className="w-3.5 h-3.5" strokeWidth={1.75} />}
+                  />
                 </div>
 
               </div>

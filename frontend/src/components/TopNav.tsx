@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AuthUser, AwsConfig, ViewTab } from '../types';
 import { DEMO_USERS } from '../services/auth';
+import { AnimatedButton } from './AnimatedButton';
 
 interface TopNavProps {
   currentTab: ViewTab;
@@ -85,14 +86,14 @@ export const TopNav: React.FC<TopNavProps> = ({
         
         {/* Left: Mobile Toggle & Breadcrumbs */}
         <div className="flex items-center space-x-3 min-w-0">
-          <motion.button
-            whileTap={{ scale: 0.94 }}
+          <AnimatedButton
+            variant="ghost"
+            size="sm"
+            ariaLabel="Open navigation menu"
             onClick={onOpenMobileMenu}
-            className="lg:hidden p-2 rounded-xl text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
-            aria-label="Open navigation menu"
-          >
-            <Menu className="w-5 h-5" strokeWidth={1.75} />
-          </motion.button>
+            icon={<Menu className="w-5 h-5" strokeWidth={1.75} />}
+            className="lg:hidden"
+          />
 
           {/* Breadcrumb Navigation */}
           <div className="flex items-center space-x-2 text-xs">
@@ -141,34 +142,31 @@ export const TopNav: React.FC<TopNavProps> = ({
           </motion.div>
 
           {/* Refresh Pipeline Button with Controlled Rotation */}
-          <motion.button
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}
-            onClick={onRefresh}
-            disabled={isLoading}
-            className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors disabled:opacity-50"
+          <AnimatedButton
+            variant="ghost"
+            size="sm"
+            ariaLabel="Refresh pipeline telemetry"
             title="Refresh pipeline telemetry"
-          >
-            <RefreshCw
-              className={`w-4 h-4 ${isLoading ? 'animate-spin text-[#2563EB]' : ''}`}
-              strokeWidth={1.75}
-            />
-          </motion.button>
+            onClick={onRefresh}
+            loading={isLoading}
+            icon={<RefreshCw className="w-4 h-4" strokeWidth={1.75} />}
+          />
 
           {/* Theme Toggle */}
-          <motion.button
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}
-            onClick={onToggleTheme}
-            className="p-2 rounded-xl text-[#737373] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+          <AnimatedButton
+            variant="ghost"
+            size="sm"
+            ariaLabel={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-          >
-            {isDark ? (
-              <Sun className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
-            ) : (
-              <Moon className="w-4 h-4 text-slate-700" strokeWidth={1.75} />
-            )}
-          </motion.button>
+            onClick={onToggleTheme}
+            icon={
+              isDark ? (
+                <Sun className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
+              ) : (
+                <Moon className="w-4 h-4 text-slate-700" strokeWidth={1.75} />
+              )
+            }
+          />
 
           {/* Divider */}
           <div className="h-5 w-px bg-black/[0.08] dark:bg-white/[0.08]" />
@@ -261,16 +259,18 @@ export const TopNav: React.FC<TopNavProps> = ({
 
                 {/* Logout */}
                 <div className="pt-1 border-t border-black/[0.05] dark:border-white/[0.06]">
-                  <button
+                  <AnimatedButton
+                    variant="destructive"
+                    size="sm"
+                    fullWidth
+                    icon={<LogOut className="w-3.5 h-3.5" strokeWidth={1.75} />}
                     onClick={() => {
                       onLogout();
                       setIsUserMenuOpen(false);
                     }}
-                    className="w-full flex items-center space-x-2.5 px-3 py-1.5 rounded-lg text-left text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors"
                   >
-                    <LogOut className="w-3.5 h-3.5" strokeWidth={1.75} />
-                    <span>Sign Out</span>
-                  </button>
+                    Sign Out
+                  </AnimatedButton>
                 </div>
               </div>
             )}

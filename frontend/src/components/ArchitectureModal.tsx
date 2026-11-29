@@ -14,6 +14,7 @@ import {
   FileCode,
   CircleCheck,
 } from 'lucide-react';
+import { AnimatedButton } from './AnimatedButton';
 
 interface ArchitectureModalProps {
   isOpen: boolean;
@@ -108,14 +109,14 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
               </p>
             </div>
           </div>
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.92 }}
+          <AnimatedButton
+            variant="ghost"
+            size="sm"
+            ariaLabel="Close architecture modal"
+            title="Close"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
-          >
-            <X className="w-4 h-4" strokeWidth={1.75} />
-          </motion.button>
+            icon={<X className="w-4 h-4" strokeWidth={1.75} />}
+          />
         </div>
 
         {/* Content */}
@@ -201,12 +202,13 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
         {/* Footer */}
         <div className="px-6 py-3 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between text-[11px] text-[#737373]">
           <span>Infrastructure: AWS SAM template.yaml / AWS CDK compatible</span>
-          <button
+          <AnimatedButton
+            variant="secondary"
+            size="sm"
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/[0.1] text-[#171717] dark:text-white transition-colors"
           >
             Close
-          </button>
+          </AnimatedButton>
         </div>
 
       </div>

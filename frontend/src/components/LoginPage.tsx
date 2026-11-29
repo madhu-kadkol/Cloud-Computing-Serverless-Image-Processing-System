@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { AnimatedBackground } from './AnimatedBackground';
+import { AnimatedButton } from './AnimatedButton';
 import { AuthUser } from '../types';
 import {
   loginWithEmail,
@@ -104,13 +105,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           </span>
         </div>
 
-        <button
-          onClick={onToggleTheme}
-          className="p-2 rounded-xl glass-subtle text-[#737373] hover:text-[#171717] dark:hover:text-white transition-colors"
+        <AnimatedButton
+          variant="ghost"
+          size="sm"
+          ariaLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        >
-          {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
-        </button>
+          onClick={onToggleTheme}
+          icon={isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+        />
       </header>
 
       {/* Center Auth Card */}
@@ -197,25 +199,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               </div>
             </div>
 
-            <motion.button
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
+            <AnimatedButton
               type="submit"
-              disabled={isLoading}
-              className="w-full py-2.5 rounded-xl font-medium text-xs bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-60"
+              variant="primary"
+              size="lg"
+              fullWidth
+              loading={isLoading}
+              loadingLabel="Authenticating..."
+              icon={<ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />}
+              iconPosition="right"
             >
-              {isLoading ? (
-                <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.75} />
-                  <span>Authenticating...</span>
-                </>
-              ) : (
-                <>
-                  <span>{mode === 'signin' ? 'Sign In to Workspace' : 'Create Account'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </>
-              )}
-            </motion.button>
+              {mode === 'signin' ? 'Sign In to Workspace' : 'Create Account'}
+            </AnimatedButton>
           </form>
 
           {/* Quick Demo Role Presets */}
@@ -224,47 +219,53 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               Or quick launch with role preset
             </p>
             <div className="grid grid-cols-3 gap-2">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <AnimatedButton
                 type="button"
+                variant="secondary"
+                size="sm"
+                fullWidth
+                staggerLetters={false}
                 onClick={() => handleSelectPreset('architect')}
-                className="p-2 rounded-xl glass-subtle text-left hover:border-[#2563EB]/40 transition-colors"
+                className="!py-2 !px-1.5 flex flex-col items-center justify-center text-center !gap-1"
               >
                 <div className="flex items-center space-x-1 text-[11px] font-semibold text-[#171717] dark:text-white truncate">
                   <ShieldCheck className="w-3.5 h-3.5 text-blue-500" strokeWidth={1.75} />
                   <span>Architect</span>
                 </div>
-                <p className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate">Lead Admin</p>
-              </motion.button>
+                <span className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate font-normal">Lead Admin</span>
+              </AnimatedButton>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <AnimatedButton
                 type="button"
+                variant="secondary"
+                size="sm"
+                fullWidth
+                staggerLetters={false}
                 onClick={() => handleSelectPreset('devops')}
-                className="p-2 rounded-xl glass-subtle text-left hover:border-emerald-500/40 transition-colors"
+                className="!py-2 !px-1.5 flex flex-col items-center justify-center text-center !gap-1"
               >
                 <div className="flex items-center space-x-1 text-[11px] font-semibold text-[#171717] dark:text-white truncate">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-500" strokeWidth={1.75} />
                   <span>DevOps</span>
                 </div>
-                <p className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate">Infra Eng</p>
-              </motion.button>
+                <span className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate font-normal">Infra Eng</span>
+              </AnimatedButton>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <AnimatedButton
                 type="button"
+                variant="secondary"
+                size="sm"
+                fullWidth
+                staggerLetters={false}
                 onClick={() => handleSelectPreset('guest')}
-                className="p-2 rounded-xl glass-subtle text-left hover:border-purple-500/40 transition-colors"
+                className="!py-2 !px-1.5 flex flex-col items-center justify-center text-center !gap-1"
               >
                 <div className="flex items-center space-x-1 text-[11px] font-semibold text-[#171717] dark:text-white truncate">
                   <UserRound className="w-3.5 h-3.5 text-purple-500" strokeWidth={1.75} />
                   <span>Guest</span>
                 </div>
-                <p className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate">Read-Only</p>
-              </motion.button>
+                <span className="text-[9px] text-[#737373] dark:text-[#A1A1AA] truncate font-normal">Read-Only</span>
+              </AnimatedButton>
             </div>
           </div>
 

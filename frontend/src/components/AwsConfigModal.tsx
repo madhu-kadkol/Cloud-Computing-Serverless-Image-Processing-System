@@ -4,6 +4,7 @@ import { X, Settings2, CircleCheck, RefreshCw, Database, Zap } from 'lucide-reac
 import { AwsConfig } from '../types';
 import { saveAwsConfig } from '../services/api';
 import { simulator } from '../services/imageSimulator';
+import { AnimatedButton } from './AnimatedButton';
 
 interface AwsConfigModalProps {
   isOpen: boolean;
@@ -58,14 +59,14 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
               Cloud Runtime Configuration
             </h3>
           </div>
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.92 }}
+          <AnimatedButton
+            variant="ghost"
+            size="sm"
+            ariaLabel="Close configuration modal"
+            title="Close"
             onClick={onClose}
-            className="p-1 rounded-xl text-[#737373] hover:text-[#171717] dark:hover:text-white"
-          >
-            <X className="w-4 h-4" strokeWidth={1.75} />
-          </motion.button>
+            icon={<X className="w-4 h-4" strokeWidth={1.75} />}
+          />
         </div>
 
         {/* Mode Selector */}
@@ -162,46 +163,37 @@ export const AwsConfigModal: React.FC<AwsConfigModalProps> = ({
             <span className="text-[11px] text-[#737373] dark:text-[#A1A1AA]">
               Reset demo images & stats
             </span>
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              type="button"
+            <AnimatedButton
+              variant="secondary"
+              size="sm"
+              icon={<RefreshCw className="w-3 h-3" strokeWidth={1.75} />}
               onClick={() => {
                 simulator.resetToSamples();
                 onResetData();
               }}
-              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl text-xs font-medium text-[#737373] hover:text-[#171717] dark:hover:text-white bg-black/[0.03] dark:bg-white/[0.04] hover:bg-black/[0.06] transition-colors"
             >
-              <RefreshCw className="w-3 h-3" strokeWidth={1.75} />
-              <span>Reset State</span>
-            </motion.button>
+              Reset State
+            </AnimatedButton>
           </div>
         )}
 
         {/* Footer actions */}
         <div className="flex items-center justify-end space-x-2 pt-3 border-t border-black/[0.05] dark:border-white/[0.06]">
-          <button
-            type="button"
+          <AnimatedButton
+            variant="ghost"
+            size="sm"
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-xl text-xs text-[#737373] hover:text-[#171717] dark:hover:text-white transition-colors"
           >
             Cancel
-          </button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            type="button"
+          </AnimatedButton>
+          <AnimatedButton
+            variant="primary"
+            size="sm"
             onClick={handleSave}
-            className="px-4 py-1.5 rounded-xl text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm transition-colors flex items-center space-x-1.5"
+            icon={savedSuccess ? <CircleCheck className="w-3.5 h-3.5 text-white" strokeWidth={1.75} /> : undefined}
           >
-            {savedSuccess ? (
-              <>
-                <CircleCheck className="w-3.5 h-3.5 text-white" strokeWidth={1.75} />
-                <span>Saved</span>
-              </>
-            ) : (
-              <span>Save Configuration</span>
-            )}
-          </motion.button>
+            {savedSuccess ? 'Saved' : 'Save Configuration'}
+          </AnimatedButton>
         </div>
 
       </div>

@@ -12,6 +12,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { AwsConfig, ViewTab } from '../types';
+import { AnimatedButton } from './AnimatedButton';
 
 interface SidebarProps {
   currentTab: ViewTab;
@@ -106,21 +107,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Collapse Toggle (Desktop only) */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.92 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            onClick={onToggleCollapse}
-            className="hidden lg:flex p-1.5 rounded-lg text-[#737373] hover:text-[#171717] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+          <AnimatedButton
+            variant="ghost"
+            size="sm"
+            ariaLabel={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-label="Toggle sidebar collapse"
-          >
-            {isCollapsed ? (
-              <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
-            ) : (
-              <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
-            )}
-          </motion.button>
+            onClick={onToggleCollapse}
+            className="hidden lg:flex"
+            icon={
+              isCollapsed ? (
+                <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
+              ) : (
+                <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
+              )
+            }
+          />
         </div>
 
         {/* Navigation Sections */}
